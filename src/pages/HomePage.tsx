@@ -1,6 +1,6 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
   ArrowRight,
   ChevronDown,
@@ -27,6 +27,22 @@ import { optimizeImageUrl } from '@/utils/image';
 
 const FEATURE_ICONS = [Heart, Wand2, Sparkles, Gift];
 
+const HERO_ROTATING_WORDS = [
+  'Beautiful Story.',
+  'Sweet Surprise.',
+  'Timeless Memory.',
+  'Golden Moment.',
+];
+
+const MOBILE_GOLD_SPARKLES = [
+  { left: '12%', size: 8, delay: 0, duration: 5.4 },
+  { left: '26%', size: 6, delay: 1.4, duration: 6.2 },
+  { left: '44%', size: 9, delay: 2.3, duration: 5.8 },
+  { left: '62%', size: 7, delay: 0.7, duration: 6.5 },
+  { left: '78%', size: 8, delay: 1.9, duration: 5.6 },
+  { left: '89%', size: 5, delay: 3.1, duration: 6.0 },
+];
+
 const GALLERY_ITEMS = [
   { src: '/images/hero-bouquet.jpg', caption: 'Royal Burgundy Chocolate Bouquet' },
   { src: '/images/cat-bride-groom.jpg', caption: 'Ivory & Gold Bride–Groom Trousseau Box' },
@@ -42,7 +58,16 @@ export function HomePage() {
   const { collections, categories, products, settings, customGiftSettings } = useCatalogue();
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const [heroWordIndex, setHeroWordIndex] = useState(0);
   const prefersReduced = useReducedMotion();
+
+  useEffect(() => {
+    if (prefersReduced) return;
+    const timer = window.setInterval(() => {
+      setHeroWordIndex((prev) => (prev + 1) % HERO_ROTATING_WORDS.length);
+    }, 2800);
+    return () => window.clearInterval(timer);
+  }, [prefersReduced]);
 
   const activeCollections = useMemo(
     () => collections.filter((c) => c.isActive !== false).sort((a, b) => a.displayOrder - b.displayOrder),
@@ -66,13 +91,49 @@ export function HomePage() {
           1. HERO SECTION — Asymmetric Editorial Luxury Layout
       ================================================================ */}
       <section className="relative flex min-h-[calc(100svh-80px)] flex-col overflow-hidden bg-[#FFF9F0] paper-texture lg:block lg:min-h-0 lg:pt-16 lg:pb-32">
-        {/* Mobile-only Option C: Unobstructed sunlit gift photo with soft champagne-gold curve */}
+        {/* Mobile-only Option C + Idea B: Unobstructed sunlit photo with drifting gold sparkles */}
         <div className="relative h-[44svh] min-h-[290px] max-h-[420px] w-full shrink-0 overflow-hidden bg-[#F4EBDD] lg:hidden">
           <img
             src="/images/occasion-birthday.jpg"
             alt="Ruchi Creation luxury gift box with blush roses and satin ribbon"
             className="h-full w-full object-cover object-center"
           />
+
+          {/* Delicate drifting champagne-gold sparkles/motes */}
+          {!prefersReduced && (
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+              {MOBILE_GOLD_SPARKLES.map((s, idx) => (
+                <motion.span
+                  key={idx}
+                  initial={{ y: 0, opacity: 0, scale: 0.7 }}
+                  animate={{
+                    y: -260,
+                    opacity: [0, 0.9, 0.75, 0],
+                    scale: [0.7, 1.15, 0.95, 0.6],
+                    rotate: [0, 28, -14, 36],
+                  }}
+                  transition={{
+                    duration: s.duration,
+                    delay: s.delay,
+                    repeat: Infinity,
+                    ease: 'easeInOut',
+                  }}
+                  style={{
+                    position: 'absolute',
+                    left: s.left,
+                    bottom: 24,
+                    width: s.size,
+                    height: s.size,
+                    borderRadius: '9999px',
+                    background:
+                      'radial-gradient(circle, #FFF9F0 0%, #E8CC91 55%, #D6AD62 100%)',
+                    boxShadow: '0 0 10px rgba(232, 204, 145, 0.9)',
+                  }}
+                />
+              ))}
+            </div>
+          )}
+
           <svg
             aria-hidden="true"
             viewBox="0 0 360 44"
@@ -128,7 +189,23 @@ export function HomePage() {
               className="mt-3 font-display text-[36px] leading-[1.12] font-medium tracking-[-0.015em] text-[#541322] sm:text-5xl lg:mt-7 lg:text-[68px] lg:leading-[1.08]"
             >
               Every Gift Tells a{' '}
-              <span className="block font-serif-editorial italic font-normal text-[#761B2D] lg:inline">
+              {/* Mobile-only rotating italic line */}
+              <span className="relative mt-0.5 block min-h-[1.2em] overflow-hidden font-serif-editorial italic font-normal text-[#761B2D] lg:hidden">
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.span
+                    key={heroWordIndex}
+                    initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -12 }}
+                    transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
+                    className="inline-block"
+                  >
+                    {HERO_ROTATING_WORDS[heroWordIndex]}
+                  </motion.span>
+                </AnimatePresence>
+              </span>
+              {/* Desktop static line (unchanged) */}
+              <span className="hidden font-serif-editorial italic font-normal text-[#761B2D] lg:inline">
                 Beautiful Story.
               </span>
             </motion.h1>
