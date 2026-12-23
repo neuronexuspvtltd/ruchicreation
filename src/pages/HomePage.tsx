@@ -65,14 +65,14 @@ export function HomePage() {
           1. HERO SECTION — Asymmetric Editorial Luxury Layout
       ================================================================ */}
       <section className="relative flex min-h-[calc(100svh-112px)] flex-col items-center justify-center overflow-hidden bg-[#FFF9F0] px-5 py-16 paper-texture sm:px-6 lg:block lg:min-h-0 lg:px-0 lg:pt-16 lg:pb-32">
-        {/* Mobile-only full-bleed background photo + soft warm shadow overlay */}
+        {/* Mobile-only full-bleed background photo + neutral subtle scrim */}
         <div aria-hidden="true" className="absolute inset-0 lg:hidden">
           <img
-            src="/images/hero-bouquet.jpg"
+            src="/images/occasion-birthday.jpg"
             alt=""
             className="h-full w-full object-cover object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#2A141B]/58 via-[#3B1822]/48 to-[#2A141B]/72" />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/36 to-black/62" />
         </div>
 
         <svg
