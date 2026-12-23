@@ -10,9 +10,15 @@ interface ProductCardProps {
   product: Product;
   onViewDetails: (product: Product) => void;
   index?: number;
+  compactMobile?: boolean;
 }
 
-export function ProductCard({ product, onViewDetails, index = 0 }: ProductCardProps) {
+export function ProductCard({
+  product,
+  onViewDetails,
+  index = 0,
+  compactMobile = false,
+}: ProductCardProps) {
   const { settings } = useCatalogue();
   const priceDisplay = getPriceDisplay({
     pricingType: product.pricingType,
@@ -43,8 +49,13 @@ export function ProductCard({ product, onViewDetails, index = 0 }: ProductCardPr
         !product.available && 'opacity-85'
       )}
     >
-      {/* Image Frame — Consistent 4:5 Editorial Ratio */}
-      <div className="relative aspect-[4/5] overflow-hidden bg-[#F4EBDD]">
+      {/* Image Frame — Consistent 4:5 Editorial Ratio (compact 4:3 inside mobile slider) */}
+      <div
+        className={cn(
+          'relative overflow-hidden bg-[#F4EBDD]',
+          compactMobile ? 'aspect-[4/3] sm:aspect-[4/5]' : 'aspect-[4/5]'
+        )}
+      >
         <button
           type="button"
           onClick={() => onViewDetails(product)}
@@ -92,7 +103,7 @@ export function ProductCard({ product, onViewDetails, index = 0 }: ProductCardPr
       </div>
 
       {/* Card Body */}
-      <div className="flex flex-1 flex-col p-5">
+      <div className={cn('flex flex-1 flex-col', compactMobile ? 'p-3.5 sm:p-5' : 'p-5')}>
         <div className="flex items-center justify-between gap-2">
           <p className="truncate text-[10px] font-medium tracking-[0.22em] text-[#761B2D] uppercase">
             {product.categoryName}
@@ -105,7 +116,12 @@ export function ProductCard({ product, onViewDetails, index = 0 }: ProductCardPr
           )}
         </div>
 
-        <h3 className="mt-2 font-display text-xl leading-snug font-medium text-[#352329] transition-colors group-hover:text-[#761B2D]">
+        <h3
+          className={cn(
+            'font-display leading-snug font-medium text-[#352329] transition-colors group-hover:text-[#761B2D]',
+            compactMobile ? 'mt-1.5 text-lg sm:mt-2 sm:text-xl' : 'mt-2 text-xl'
+          )}
+        >
           <button
             type="button"
             onClick={() => onViewDetails(product)}
@@ -115,12 +131,22 @@ export function ProductCard({ product, onViewDetails, index = 0 }: ProductCardPr
           </button>
         </h3>
 
-        <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-[#6A5158]">
+        <p
+          className={cn(
+            'text-sm leading-relaxed text-[#6A5158]',
+            compactMobile ? 'mt-1 line-clamp-1 text-[13px] sm:mt-2 sm:line-clamp-2 sm:text-sm' : 'mt-2 line-clamp-2'
+          )}
+        >
           {product.shortDescription || product.description}
         </p>
 
-        <div className="mt-auto pt-5">
-          <p className="mb-3 font-serif-editorial text-lg font-medium text-[#541322]">
+        <div className={cn('mt-auto', compactMobile ? 'pt-3 sm:pt-5' : 'pt-5')}>
+          <p
+            className={cn(
+              'font-serif-editorial text-lg font-medium text-[#541322]',
+              compactMobile ? 'mb-2 sm:mb-3' : 'mb-3'
+            )}
+          >
             {priceDisplay.isNumeric ? (
               <>
                 {priceDisplay.prefix && (
@@ -137,11 +163,19 @@ export function ProductCard({ product, onViewDetails, index = 0 }: ProductCardPr
             )}
           </p>
 
-          <div className="grid grid-cols-2 gap-2 border-t border-[#F4EBDD] pt-4">
+          <div
+            className={cn(
+              'grid grid-cols-2 gap-2 border-t border-[#F4EBDD]',
+              compactMobile ? 'pt-2.5 sm:pt-4' : 'pt-4'
+            )}
+          >
             <button
               type="button"
               onClick={() => onViewDetails(product)}
-              className="inline-flex items-center justify-center border border-[#D6AD62]/60 bg-transparent px-3 py-2.5 text-[11px] font-medium tracking-[0.12em] text-[#541322] uppercase transition-colors hover:border-[#761B2D] hover:bg-[#F4EBDD]"
+              className={cn(
+                'inline-flex items-center justify-center border border-[#D6AD62]/60 bg-transparent px-3 text-[11px] font-medium tracking-[0.12em] text-[#541322] uppercase transition-colors hover:border-[#761B2D] hover:bg-[#F4EBDD]',
+                compactMobile ? 'py-2 sm:py-2.5' : 'py-2.5'
+              )}
             >
               Details
             </button>
@@ -150,7 +184,8 @@ export function ProductCard({ product, onViewDetails, index = 0 }: ProductCardPr
               target="_blank"
               rel="noopener noreferrer"
               className={cn(
-                'inline-flex items-center justify-center gap-1.5 px-3 py-2.5 text-[11px] font-medium tracking-[0.12em] uppercase transition-colors',
+                'inline-flex items-center justify-center gap-1.5 px-3 text-[11px] font-medium tracking-[0.12em] uppercase transition-colors',
+                compactMobile ? 'py-2 sm:py-2.5' : 'py-2.5',
                 product.available
                   ? 'bg-[#761B2D] text-[#FFF9F0] hover:bg-[#541322]'
                   : 'bg-[#F4EBDD] text-[#6A5158] hover:bg-[#E8CC91]/50'

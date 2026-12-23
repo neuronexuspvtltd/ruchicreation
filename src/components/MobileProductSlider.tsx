@@ -84,6 +84,7 @@ export function MobileProductSlider({
               product={products[index]}
               index={0}
               onViewDetails={onViewDetails}
+              compactMobile
             />
           </motion.div>
         </AnimatePresence>
@@ -95,7 +96,7 @@ export function MobileProductSlider({
               type="button"
               onClick={goPrev}
               aria-label="Previous product"
-              className="absolute top-[34%] left-2.5 z-10 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-[#D6AD62]/70 bg-[#FFF9F0]/92 text-[#541322] shadow-md backdrop-blur-xs transition-colors active:bg-[#761B2D] active:text-[#FFF9F0]"
+              className="absolute top-[28%] left-2.5 z-10 inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-[#D6AD62]/70 bg-[#FFF9F0]/92 text-[#541322] shadow-md backdrop-blur-xs transition-colors active:bg-[#761B2D] active:text-[#FFF9F0]"
             >
               <ChevronLeft className="h-5 w-5" />
             </button>
@@ -103,7 +104,7 @@ export function MobileProductSlider({
               type="button"
               onClick={goNext}
               aria-label="Next product"
-              className="absolute top-[34%] right-2.5 z-10 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-[#D6AD62]/70 bg-[#FFF9F0]/92 text-[#541322] shadow-md backdrop-blur-xs transition-colors active:bg-[#761B2D] active:text-[#FFF9F0]"
+              className="absolute top-[28%] right-2.5 z-10 inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-[#D6AD62]/70 bg-[#FFF9F0]/92 text-[#541322] shadow-md backdrop-blur-xs transition-colors active:bg-[#761B2D] active:text-[#FFF9F0]"
             >
               <ChevronRight className="h-5 w-5" />
             </button>
