@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
 import {
   ArrowRight,
+  ChevronDown,
   Gift,
   Heart,
   MessageCircle,
@@ -63,15 +64,15 @@ export function HomePage() {
       {/* ================================================================
           1. HERO SECTION — Asymmetric Editorial Luxury Layout
       ================================================================ */}
-      <section className="relative flex min-h-[82svh] items-center overflow-hidden bg-[#FFF9F0] pt-14 pb-16 paper-texture sm:pt-16 sm:pb-20 lg:block lg:min-h-0 lg:pt-16 lg:pb-32">
-        {/* Mobile-only full-bleed background photo + subtle dark shadow overlay */}
+      <section className="relative flex min-h-[calc(100svh-112px)] flex-col items-center justify-center overflow-hidden bg-[#FFF9F0] px-5 py-16 paper-texture sm:px-6 lg:block lg:min-h-0 lg:px-0 lg:pt-16 lg:pb-32">
+        {/* Mobile-only full-bleed background photo + soft warm shadow overlay */}
         <div aria-hidden="true" className="absolute inset-0 lg:hidden">
           <img
             src="/images/hero-bouquet.jpg"
             alt=""
             className="h-full w-full object-cover object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#2A141B]/72 via-[#541322]/58 to-[#2A141B]/82" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#2A141B]/58 via-[#3B1822]/48 to-[#2A141B]/72" />
         </div>
 
         <svg
@@ -95,50 +96,50 @@ export function HomePage() {
 
         <SparkleField variant="hero" />
 
-        <div className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8">
-          <div className="lg:col-span-6">
+        <div className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10 lg:px-8">
+          <div className="flex flex-col items-center text-center lg:col-span-6 lg:items-start lg:text-left">
             <motion.div
-              initial={prefersReduced ? false : { opacity: 0, y: 16 }}
+              initial={prefersReduced ? false : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-              className="inline-flex items-center gap-2.5 border border-[#E8CC91]/65 bg-[#541322]/55 px-4 py-1.5 backdrop-blur-sm lg:border-[#D6AD62]/55 lg:bg-white/80 lg:backdrop-blur-xs"
+              className="inline-flex items-center gap-2 rounded-full border border-[#E8CC91]/55 bg-[#FFF9F0]/90 px-4 py-1.5 shadow-sm backdrop-blur-sm lg:rounded-none lg:border-[#D6AD62]/55 lg:bg-white/80 lg:shadow-none lg:backdrop-blur-xs"
             >
-              <Sparkles className="h-3.5 w-3.5 text-[#E8CC91] lg:text-[#D6AD62]" />
-              <span className="text-[11px] font-medium tracking-[0.24em] text-[#FFF9F0] uppercase lg:text-[#761B2D]">
+              <Sparkles className="h-3 w-3 text-[#761B2D] lg:h-3.5 lg:w-3.5 lg:text-[#D6AD62]" />
+              <span className="text-[10px] font-medium tracking-[0.22em] text-[#541322] uppercase lg:text-[11px] lg:tracking-[0.24em] lg:text-[#761B2D]">
                 Personalized Gifting Boutique
               </span>
             </motion.div>
 
             <motion.h1
-              initial={prefersReduced ? false : { opacity: 0, y: 24 }}
+              initial={prefersReduced ? false : { opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-7 font-display text-5xl leading-[1.08] font-medium tracking-[-0.015em] text-[#FFF9F0] drop-shadow-[0_2px_14px_rgba(0,0,0,0.35)] sm:text-6xl lg:text-[68px] lg:text-[#541322] lg:drop-shadow-none"
+              transition={{ duration: 0.8, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+              className="mt-6 font-display text-[38px] leading-[1.12] font-medium tracking-[-0.015em] text-[#FFF9F0] drop-shadow-[0_2px_16px_rgba(0,0,0,0.38)] sm:text-5xl lg:mt-7 lg:text-[68px] lg:leading-[1.08] lg:text-[#541322] lg:drop-shadow-none"
             >
               Every Gift Tells a{' '}
-              <span className="font-serif-editorial italic font-normal text-[#E8CC91] lg:text-[#761B2D]">
+              <span className="block font-serif-editorial italic font-normal text-[#E8CC91] lg:inline lg:text-[#761B2D]">
                 Beautiful Story.
               </span>
             </motion.h1>
 
             <motion.p
-              initial={prefersReduced ? false : { opacity: 0, y: 20 }}
+              initial={prefersReduced ? false : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.75, delay: 0.26, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-6 max-w-lg text-base leading-relaxed text-[#FFF9F0]/90 drop-shadow-[0_1px_10px_rgba(0,0,0,0.35)] sm:text-lg lg:text-[#6A5158] lg:drop-shadow-none"
+              transition={{ duration: 0.75, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              className="mt-5 max-w-[300px] text-[14px] leading-relaxed text-[#FFF9F0]/90 drop-shadow-[0_1px_10px_rgba(0,0,0,0.35)] sm:max-w-md sm:text-base lg:mt-6 lg:max-w-lg lg:text-lg lg:text-[#6A5158] lg:drop-shadow-none"
             >
               {settings.heroSubheading}
             </motion.p>
 
             <motion.div
-              initial={prefersReduced ? false : { opacity: 0, y: 20 }}
+              initial={prefersReduced ? false : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.75, delay: 0.38, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-9 flex flex-col gap-3.5 sm:flex-row sm:items-center"
+              transition={{ duration: 0.75, delay: 0.34, ease: [0.22, 1, 0.36, 1] }}
+              className="mt-9 flex flex-col items-center gap-3.5 sm:flex-row lg:items-center"
             >
               <Link
                 to="/collection"
-                className="group inline-flex items-center justify-center gap-2.5 bg-[#761B2D] px-8 py-4 text-xs font-medium tracking-[0.18em] text-[#FFF9F0] uppercase shadow-[0_10px_28px_rgba(0,0,0,0.28)] transition-all duration-300 hover:bg-[#541322] lg:shadow-none lg:hover:shadow-[0_14px_30px_rgba(84,19,34,0.22)]"
+                className="group inline-flex items-center justify-center gap-2.5 rounded-full bg-[#761B2D] px-8 py-3.5 text-xs font-medium tracking-[0.18em] text-[#FFF9F0] uppercase shadow-[0_12px_30px_rgba(0,0,0,0.3)] ring-1 ring-[#E8CC91]/40 transition-all duration-300 hover:bg-[#541322] lg:rounded-none lg:py-4 lg:shadow-none lg:ring-0 lg:hover:shadow-[0_14px_30px_rgba(84,19,34,0.22)]"
               >
                 Explore Our Collection
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -147,29 +148,30 @@ export function HomePage() {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2.5 border border-[#E8CC91]/80 bg-[#FFF9F0]/95 px-7 py-4 text-xs font-medium tracking-[0.18em] text-[#541322] uppercase backdrop-blur-xs transition-all duration-300 hover:bg-[#F4EBDD] lg:border-[#D6AD62] lg:bg-white"
+                className="hidden items-center justify-center gap-2.5 border border-[#D6AD62] bg-white px-7 py-4 text-xs font-medium tracking-[0.18em] text-[#541322] uppercase transition-all duration-300 hover:bg-[#F4EBDD] lg:inline-flex"
               >
                 <MessageCircle className="h-4 w-4 text-[#25D366]" />
                 Enquire on WhatsApp
               </a>
             </motion.div>
 
+            {/* Desktop-only trust micro-line (kept clean & hidden on mobile) */}
             <motion.div
               initial={prefersReduced ? false : { opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.8, delay: 0.55 }}
-              className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-[#E8CC91]/35 pt-6 text-xs tracking-[0.1em] text-[#FFF9F0]/90 uppercase lg:border-[#D6AD62]/30 lg:text-[#6A5158]"
+              className="mt-10 hidden flex-wrap items-center gap-x-6 gap-y-2 border-t border-[#D6AD62]/30 pt-6 text-xs tracking-[0.1em] text-[#6A5158] uppercase lg:flex"
             >
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#E8CC91] lg:bg-[#D6AD62]" />
+                <span className="h-1.5 w-1.5 rounded-full bg-[#D6AD62]" />
                 Handcrafted to Order
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#E8CC91] lg:bg-[#D6AD62]" />
+                <span className="h-1.5 w-1.5 rounded-full bg-[#D6AD62]" />
                 3 Collections · 33 Categories
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#E8CC91] lg:bg-[#D6AD62]" />
+                <span className="h-1.5 w-1.5 rounded-full bg-[#D6AD62]" />
                 WhatsApp Concierge
               </span>
             </motion.div>
@@ -224,6 +226,19 @@ export function HomePage() {
             </motion.div>
           </div>
         </div>
+
+        {/* Mobile-only subtle scroll cue */}
+        <motion.div
+          aria-hidden="true"
+          animate={prefersReduced ? undefined : { y: [0, 5, 0] }}
+          transition={{ duration: 2.4, repeat: Infinity, ease: 'easeInOut' }}
+          className="relative z-10 mt-12 flex flex-col items-center gap-1 lg:hidden"
+        >
+          <span className="text-[10px] font-medium tracking-[0.24em] text-[#FFF9F0]/80 uppercase">
+            Scroll to Explore
+          </span>
+          <ChevronDown className="h-4 w-4 text-[#E8CC91]" />
+        </motion.div>
       </section>
 
       {/* ================================================================
