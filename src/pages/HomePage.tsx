@@ -64,15 +64,23 @@ export function HomePage() {
       {/* ================================================================
           1. HERO SECTION — Asymmetric Editorial Luxury Layout
       ================================================================ */}
-      <section className="relative flex min-h-[calc(100svh-112px)] flex-col items-center justify-center overflow-hidden bg-[#FFF9F0] px-5 py-16 paper-texture sm:px-6 lg:block lg:min-h-0 lg:px-0 lg:pt-16 lg:pb-32">
-        {/* Mobile-only full-bleed background photo + neutral subtle scrim */}
-        <div aria-hidden="true" className="absolute inset-0 lg:hidden">
+      <section className="relative flex min-h-[calc(100svh-112px)] flex-col overflow-hidden bg-[#FFF9F0] paper-texture lg:block lg:min-h-0 lg:pt-16 lg:pb-32">
+        {/* Mobile-only Option C: Unobstructed sunlit gift photo with soft champagne-gold curve */}
+        <div className="relative h-[44svh] min-h-[290px] max-h-[420px] w-full shrink-0 overflow-hidden bg-[#F4EBDD] lg:hidden">
           <img
             src="/images/occasion-birthday.jpg"
-            alt=""
+            alt="Ruchi Creation luxury gift box with blush roses and satin ribbon"
             className="h-full w-full object-cover object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/36 to-black/62" />
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 360 44"
+            preserveAspectRatio="none"
+            className="pointer-events-none absolute right-0 -bottom-px left-0 h-11 w-full"
+          >
+            <path d="M0,28 Q180,0 360,28 L360,44 L0,44 Z" fill="#FFF9F0" />
+            <path d="M0,28 Q180,0 360,28" fill="none" stroke="#D6AD62" strokeWidth="1.6" />
+          </svg>
         </div>
 
         <svg
@@ -94,52 +102,54 @@ export function HomePage() {
           />
         </svg>
 
-        <SparkleField variant="hero" />
+        <div className="hidden lg:block">
+          <SparkleField variant="hero" />
+        </div>
 
-        <div className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10 lg:px-8">
+        <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col items-center justify-center px-6 pt-3 pb-10 lg:grid lg:grid-cols-12 lg:items-center lg:gap-10 lg:px-8 lg:py-0">
           <div className="flex flex-col items-center text-center lg:col-span-6 lg:items-start lg:text-left">
             <motion.div
-              initial={prefersReduced ? false : { opacity: 0, y: 14 }}
+              initial={prefersReduced ? false : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-              className="inline-flex items-center gap-2 rounded-full border border-[#E8CC91]/55 bg-[#FFF9F0]/90 px-4 py-1.5 shadow-sm backdrop-blur-sm lg:rounded-none lg:border-[#D6AD62]/55 lg:bg-white/80 lg:shadow-none lg:backdrop-blur-xs"
+              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+              className="inline-flex items-center gap-2 lg:border lg:border-[#D6AD62]/55 lg:bg-white/80 lg:px-4 lg:py-1.5 lg:backdrop-blur-xs"
             >
-              <Sparkles className="h-3 w-3 text-[#761B2D] lg:h-3.5 lg:w-3.5 lg:text-[#D6AD62]" />
-              <span className="text-[10px] font-medium tracking-[0.22em] text-[#541322] uppercase lg:text-[11px] lg:tracking-[0.24em] lg:text-[#761B2D]">
+              <Sparkles className="h-3 w-3 text-[#D6AD62] lg:h-3.5 lg:w-3.5" />
+              <span className="text-[10px] font-medium tracking-[0.24em] text-[#761B2D] uppercase lg:text-[11px]">
                 Personalized Gifting Boutique
               </span>
             </motion.div>
 
             <motion.h1
-              initial={prefersReduced ? false : { opacity: 0, y: 20 }}
+              initial={prefersReduced ? false : { opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-6 font-display text-[38px] leading-[1.12] font-medium tracking-[-0.015em] text-[#FFF9F0] drop-shadow-[0_2px_16px_rgba(0,0,0,0.38)] sm:text-5xl lg:mt-7 lg:text-[68px] lg:leading-[1.08] lg:text-[#541322] lg:drop-shadow-none"
+              transition={{ duration: 0.75, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+              className="mt-3 font-display text-[36px] leading-[1.12] font-medium tracking-[-0.015em] text-[#541322] sm:text-5xl lg:mt-7 lg:text-[68px] lg:leading-[1.08]"
             >
               Every Gift Tells a{' '}
-              <span className="block font-serif-editorial italic font-normal text-[#E8CC91] lg:inline lg:text-[#761B2D]">
+              <span className="block font-serif-editorial italic font-normal text-[#761B2D] lg:inline">
                 Beautiful Story.
               </span>
             </motion.h1>
 
             <motion.p
-              initial={prefersReduced ? false : { opacity: 0, y: 16 }}
+              initial={prefersReduced ? false : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.75, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-5 max-w-[300px] text-[14px] leading-relaxed text-[#FFF9F0]/90 drop-shadow-[0_1px_10px_rgba(0,0,0,0.35)] sm:max-w-md sm:text-base lg:mt-6 lg:max-w-lg lg:text-lg lg:text-[#6A5158] lg:drop-shadow-none"
+              transition={{ duration: 0.7, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              className="mt-3.5 max-w-[310px] text-[14px] leading-relaxed text-[#6A5158] sm:max-w-md sm:text-base lg:mt-6 lg:max-w-lg lg:text-lg"
             >
               {settings.heroSubheading}
             </motion.p>
 
             <motion.div
-              initial={prefersReduced ? false : { opacity: 0, y: 16 }}
+              initial={prefersReduced ? false : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.75, delay: 0.34, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-9 flex flex-col items-center gap-3.5 sm:flex-row lg:items-center"
+              transition={{ duration: 0.7, delay: 0.32, ease: [0.22, 1, 0.36, 1] }}
+              className="mt-7 flex flex-col items-center gap-3.5 sm:flex-row lg:mt-9 lg:items-center"
             >
               <Link
                 to="/collection"
-                className="group inline-flex items-center justify-center gap-2.5 rounded-full bg-[#761B2D] px-8 py-3.5 text-xs font-medium tracking-[0.18em] text-[#FFF9F0] uppercase shadow-[0_12px_30px_rgba(0,0,0,0.3)] ring-1 ring-[#E8CC91]/40 transition-all duration-300 hover:bg-[#541322] lg:rounded-none lg:py-4 lg:shadow-none lg:ring-0 lg:hover:shadow-[0_14px_30px_rgba(84,19,34,0.22)]"
+                className="group inline-flex items-center justify-center gap-2.5 rounded-full bg-[#761B2D] px-8 py-3.5 text-xs font-medium tracking-[0.18em] text-[#FFF9F0] uppercase shadow-[0_12px_28px_rgba(84,19,34,0.22)] transition-all duration-300 hover:bg-[#541322] lg:rounded-none lg:py-4 lg:shadow-none lg:hover:shadow-[0_14px_30px_rgba(84,19,34,0.22)]"
               >
                 Explore Our Collection
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -155,7 +165,7 @@ export function HomePage() {
               </a>
             </motion.div>
 
-            {/* Desktop-only trust micro-line (kept clean & hidden on mobile) */}
+            {/* Desktop-only trust micro-line */}
             <motion.div
               initial={prefersReduced ? false : { opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -232,12 +242,12 @@ export function HomePage() {
           aria-hidden="true"
           animate={prefersReduced ? undefined : { y: [0, 5, 0] }}
           transition={{ duration: 2.4, repeat: Infinity, ease: 'easeInOut' }}
-          className="relative z-10 mt-12 flex flex-col items-center gap-1 lg:hidden"
+          className="relative z-10 flex flex-col items-center gap-1 pb-6 lg:hidden"
         >
-          <span className="text-[10px] font-medium tracking-[0.24em] text-[#FFF9F0]/80 uppercase">
+          <span className="text-[10px] font-medium tracking-[0.24em] text-[#6A5158]/80 uppercase">
             Scroll to Explore
           </span>
-          <ChevronDown className="h-4 w-4 text-[#E8CC91]" />
+          <ChevronDown className="h-4 w-4 text-[#D6AD62]" />
         </motion.div>
       </section>
 
