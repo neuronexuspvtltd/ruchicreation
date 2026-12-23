@@ -65,7 +65,7 @@ export function HomePage() {
       {/* ================================================================
           1. HERO SECTION — Asymmetric Editorial Luxury Layout
       ================================================================ */}
-      <section className="relative flex min-h-[calc(100svh-112px)] flex-col overflow-hidden bg-[#FFF9F0] paper-texture lg:block lg:min-h-0 lg:pt-16 lg:pb-32">
+      <section className="relative flex min-h-[calc(100svh-80px)] flex-col overflow-hidden bg-[#FFF9F0] paper-texture lg:block lg:min-h-0 lg:pt-16 lg:pb-32">
         {/* Mobile-only Option C: Unobstructed sunlit gift photo with soft champagne-gold curve */}
         <div className="relative h-[44svh] min-h-[290px] max-h-[420px] w-full shrink-0 overflow-hidden bg-[#F4EBDD] lg:hidden">
           <img

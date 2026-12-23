@@ -52,9 +52,9 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 w-full">
-      {/* Slim Burgundy Announcement Bar */}
+      {/* Slim Burgundy Announcement Bar (hidden on mobile) */}
       {settings.showAnnouncement && settings.announcementText && (
-        <div className="bg-[#541322] px-4 py-2 text-center text-[11px] font-medium tracking-[0.18em] text-[#FFF9F0] uppercase sm:text-xs">
+        <div className="hidden bg-[#541322] px-4 py-2 text-center text-[11px] font-medium tracking-[0.18em] text-[#FFF9F0] uppercase sm:text-xs md:block">
           <span className="inline-flex items-center gap-2">
             <Sparkles className="h-3 w-3 text-[#E8CC91]" aria-hidden="true" />
             <span>{settings.announcementText}</span>
