@@ -14,6 +14,7 @@ import {
 import { Reveal } from '@/components/Reveal';
 import { SparkleField } from '@/components/SparkleField';
 import { ProductCard } from '@/components/ProductCard';
+import { MobileProductSlider } from '@/components/MobileProductSlider';
 import { ProductModal } from '@/components/ProductModal';
 import { LightboxModal } from '@/components/LightboxModal';
 import { DEMO_TESTIMONIALS } from '@/config/demoData';
@@ -410,7 +411,14 @@ export function HomePage() {
             </p>
           )}
 
-          <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+          {/* Mobile-only automatic slideshow with arrows & dots */}
+          <MobileProductSlider
+            products={featuredProducts}
+            onViewDetails={setSelectedProduct}
+          />
+
+          {/* Tablet & Desktop grid (unchanged) */}
+          <div className="mt-12 hidden grid-cols-1 gap-6 sm:grid sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
             {featuredProducts.map((product, idx) => (
               <ProductCard
                 key={product.id}
