@@ -17,7 +17,7 @@ import { ProductCard } from '@/components/ProductCard';
 import { ProductModal } from '@/components/ProductModal';
 import { LightboxModal } from '@/components/LightboxModal';
 import { DEMO_TESTIMONIALS } from '@/config/demoData';
-import { BRAND_LOGO_PATH, OCCASIONS, WHY_CHOOSE_FEATURES } from '@/config/siteConfig';
+import { BRAND_LOGO_PATH, WHY_CHOOSE_FEATURES } from '@/config/siteConfig';
 import { useCatalogue } from '@/hooks/useCatalogue';
 import { Product } from '@/types';
 import { buildWhatsAppUrl } from '@/utils/whatsapp';
@@ -459,50 +459,6 @@ export function HomePage() {
                 </Reveal>
               );
             })}
-          </div>
-        </div>
-      </section>
-
-      {/* ================================================================
-          6. OCCASIONS SECTION — Editorial Mosaic
-      ================================================================ */}
-      <section className="bg-white py-20 sm:py-28">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <Reveal className="mx-auto max-w-2xl text-center">
-            <p className="text-xs font-medium tracking-[0.26em] text-[#761B2D] uppercase">
-              For Life’s Finest Chapters
-            </p>
-            <h2 className="mt-3 font-display text-4xl font-medium text-[#541322] sm:text-5xl">
-              Celebrate Every Beautiful Moment
-            </h2>
-          </Reveal>
-
-          <div className="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {OCCASIONS.map((occasion, idx) => (
-              <Reveal key={occasion.id} delay={idx * 0.06}>
-                <Link
-                  to={occasion.link}
-                  className="group relative block aspect-[4/5] overflow-hidden bg-[#F4EBDD]"
-                >
-                  <img
-                    src={occasion.image}
-                    alt={occasion.title}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#352329]/85 via-[#352329]/25 to-transparent" />
-                  <div className="absolute right-0 bottom-0 left-0 p-7 text-[#FFF9F0]">
-                    <p className="text-[10px] tracking-[0.26em] text-[#E8CC91] uppercase">
-                      Occasion
-                    </p>
-                    <h3 className="mt-1.5 font-display text-2xl font-medium sm:text-3xl">
-                      {occasion.title}
-                    </h3>
-                    <p className="mt-2 max-w-xs text-sm text-[#FFF9F0]/80">{occasion.subtitle}</p>
-                  </div>
-                </Link>
-              </Reveal>
-            ))}
           </div>
         </div>
       </section>
