@@ -4,12 +4,9 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
   ArrowRight,
   ChevronDown,
-  Gift,
-  Heart,
   MessageCircle,
   Quote,
   Sparkles,
-  Wand2,
 } from 'lucide-react';
 import { Reveal } from '@/components/Reveal';
 import { SparkleField } from '@/components/SparkleField';
@@ -19,13 +16,11 @@ import { MobileGalleryFanDeck } from '@/components/MobileGalleryFanDeck';
 import { ProductModal } from '@/components/ProductModal';
 import { LightboxModal } from '@/components/LightboxModal';
 import { DEMO_TESTIMONIALS } from '@/config/demoData';
-import { BRAND_LOGO_PATH, WHY_CHOOSE_FEATURES } from '@/config/siteConfig';
+import { BRAND_LOGO_PATH } from '@/config/siteConfig';
 import { useCatalogue } from '@/hooks/useCatalogue';
 import { Product } from '@/types';
 import { buildWhatsAppUrl } from '@/utils/whatsapp';
 import { optimizeImageUrl } from '@/utils/image';
-
-const FEATURE_ICONS = [Heart, Wand2, Sparkles, Gift];
 
 const HERO_ROTATING_WORDS = [
   'Beautiful Story.',
@@ -493,46 +488,6 @@ export function HomePage() {
                 onViewDetails={setSelectedProduct}
               />
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ================================================================
-          5. WHY CHOOSE RUCHI CREATION — Editorial Pillars
-      ================================================================ */}
-      <section className="relative bg-[#F4EBDD]/60 py-20 sm:py-28">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <Reveal className="mx-auto max-w-2xl text-center">
-            <p className="text-xs font-medium tracking-[0.26em] text-[#761B2D] uppercase">
-              The Boutique Difference
-            </p>
-            <h2 className="mt-3 font-display text-4xl font-medium text-[#541322] sm:text-5xl">
-              Because Every Little Detail Matters.
-            </h2>
-          </Reveal>
-
-          <div className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {WHY_CHOOSE_FEATURES.map((feature, idx) => {
-              const Icon = FEATURE_ICONS[idx % FEATURE_ICONS.length];
-              return (
-                <Reveal key={feature.number} delay={idx * 0.08}>
-                  <div className="h-full border border-[#D6AD62]/35 bg-white p-7 transition-colors duration-300 hover:border-[#761B2D]">
-                    <div className="flex items-center justify-between">
-                      <span className="font-serif-editorial text-3xl text-[#D6AD62]">
-                        {feature.number}
-                      </span>
-                      <Icon className="h-5 w-5 text-[#761B2D]" strokeWidth={1.5} />
-                    </div>
-                    <h3 className="mt-6 font-display text-xl font-medium text-[#541322]">
-                      {feature.title}
-                    </h3>
-                    <p className="mt-3 text-sm leading-relaxed text-[#6A5158]">
-                      {feature.description}
-                    </p>
-                  </div>
-                </Reveal>
-              );
-            })}
           </div>
         </div>
       </section>
