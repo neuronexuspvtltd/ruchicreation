@@ -118,7 +118,6 @@ export function CataloguePage() {
 
   const visibleProducts = filteredProducts.slice(0, visibleCount);
   const hasMore = visibleCount < filteredProducts.length;
-  const hasDemoItems = products.some((p) => p.isDemo);
 
   return (
     <div className="min-h-screen bg-[#FFF9F0] pb-24">
@@ -265,13 +264,6 @@ export function CataloguePage() {
             </button>
           ))}
         </div>
-
-        {hasDemoItems && (
-          <p className="mt-6 border-l-2 border-[#D6AD62] bg-[#F4EBDD]/70 px-4 py-2.5 text-xs text-[#541322]">
-            Sample demo items are shown without invented pricing. Manage your full live catalogue
-            from the Admin Dashboard.
-          </p>
-        )}
 
         {/* Product Grid */}
         {loading ? (

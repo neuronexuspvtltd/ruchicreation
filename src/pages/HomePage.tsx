@@ -53,7 +53,6 @@ export function HomePage() {
     return (featured.length > 0 ? featured : products).slice(0, 6);
   }, [products]);
 
-  const hasDemoProducts = featuredProducts.some((p) => p.isDemo);
   const whatsappUrl = buildWhatsAppUrl({ whatsappNumber: settings.whatsappNumber });
   const customWhatsAppUrl = buildWhatsAppUrl({
     whatsappNumber: settings.whatsappNumber,
@@ -399,17 +398,6 @@ export function HomePage() {
               </Link>
             </Reveal>
           </div>
-
-          {hasDemoProducts && (
-            <p className="mt-6 border-l-2 border-[#D6AD62] bg-[#F4EBDD]/70 px-4 py-2.5 text-xs text-[#541322]">
-              Showing clearly labeled <strong>demo sample creations</strong> without invented
-              prices. Manage real products & pricing anytime from the{' '}
-              <Link to="/admin" className="underline underline-offset-2 hover:text-[#761B2D]">
-                Admin Dashboard
-              </Link>
-              .
-            </p>
-          )}
 
           {/* Mobile-only automatic slideshow with arrows & dots */}
           <MobileProductSlider
