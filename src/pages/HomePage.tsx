@@ -1,0 +1,597 @@
+import { useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { motion, useReducedMotion } from 'framer-motion';
+import {
+  ArrowRight,
+  Gift,
+  Heart,
+  MessageCircle,
+  Quote,
+  Sparkles,
+  Wand2,
+} from 'lucide-react';
+import { Reveal } from '@/components/Reveal';
+import { SparkleField } from '@/components/SparkleField';
+import { ProductCard } from '@/components/ProductCard';
+import { ProductModal } from '@/components/ProductModal';
+import { LightboxModal } from '@/components/LightboxModal';
+import { DEMO_TESTIMONIALS } from '@/config/demoData';
+import { BRAND_LOGO_PATH, OCCASIONS, WHY_CHOOSE_FEATURES } from '@/config/siteConfig';
+import { useCatalogue } from '@/hooks/useCatalogue';
+import { Product } from '@/types';
+import { buildWhatsAppUrl } from '@/utils/whatsapp';
+import { optimizeImageUrl } from '@/utils/image';
+
+const FEATURE_ICONS = [Heart, Wand2, Sparkles, Gift];
+
+const GALLERY_ITEMS = [
+  { src: '/images/hero-bouquet.jpg', caption: 'Royal Burgundy Chocolate Bouquet' },
+  { src: '/images/cat-bride-groom.jpg', caption: 'Ivory & Gold Bride–Groom Trousseau Box' },
+  { src: '/images/cat-money.jpg', caption: 'Rose & Currency Blessing Bouquet' },
+  { src: '/images/cat-snack.jpg', caption: 'Artisan Celebration Snack Bouquet' },
+  { src: '/images/cat-custom.jpg', caption: 'Wax-Sealed Custom Keepsake Hamper' },
+  { src: '/images/occasion-anniversary.jpg', caption: 'Velvet Rose Anniversary Collection' },
+  { src: '/images/occasion-wedding.jpg', caption: 'Traditional Wedding Trousseau Platter' },
+  { src: '/images/occasion-festive.jpg', caption: 'Festive Radiance Gourmet Hamper' },
+];
+
+export function HomePage() {
+  const { products, categories, settings } = useCatalogue();
+  const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const prefersReduced = useReducedMotion();
+
+  const featuredCategories = useMemo(
+    () => categories.filter((c) => c.featured !== false).slice(0, 6),
+    [categories]
+  );
+
+  const featuredProducts = useMemo(() => {
+    const featured = products.filter((p) => p.featured);
+    return (featured.length > 0 ? featured : products).slice(0, 6);
+  }, [products]);
+
+  const hasDemoProducts = featuredProducts.some((p) => p.isDemo);
+  const whatsappUrl = buildWhatsAppUrl({ whatsappNumber: settings.whatsappNumber });
+
+  return (
+    <div className="overflow-x-clip">
+      {/* ================================================================
+          1. HERO SECTION — Asymmetric Editorial Luxury Layout
+      ================================================================ */}
+      <section className="relative overflow-hidden bg-[#FFF9F0] pt-10 pb-20 paper-texture sm:pt-14 sm:pb-28 lg:pt-16 lg:pb-32">
+        {/* Decorative Champagne Gold Curve */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 1440 320"
+          className="pointer-events-none absolute right-0 bottom-0 left-0 w-full opacity-45"
+        >
+          <path
+            fill="none"
+            stroke="#D6AD62"
+            strokeWidth="1.2"
+            d="M0,250 C360,120 720,310 1080,180 C1240,120 1360,150 1440,190"
+          />
+          <path
+            fill="none"
+            stroke="#E8CC91"
+            strokeWidth="0.9"
+            d="M0,275 C420,160 760,320 1160,195 C1290,155 1380,175 1440,210"
+          />
+        </svg>
+
+        <SparkleField variant="hero" />
+
+        <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8">
+          {/* Editorial Copy Column */}
+          <div className="lg:col-span-6">
+            <motion.div
+              initial={prefersReduced ? false : { opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+              className="inline-flex items-center gap-2.5 border border-[#D6AD62]/55 bg-white/80 px-4 py-1.5 backdrop-blur-xs"
+            >
+              <Sparkles className="h-3.5 w-3.5 text-[#D6AD62]" />
+              <span className="text-[11px] font-medium tracking-[0.24em] text-[#761B2D] uppercase">
+                Personalized Gifting Boutique
+              </span>
+            </motion.div>
+
+            <motion.h1
+              initial={prefersReduced ? false : { opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+              className="mt-7 font-display text-5xl leading-[1.08] font-medium tracking-[-0.015em] text-[#541322] sm:text-6xl lg:text-[68px]"
+            >
+              Every Gift Tells a{' '}
+              <span className="font-serif-editorial italic font-normal text-[#761B2D]">
+                Beautiful Story.
+              </span>
+            </motion.h1>
+
+            <motion.p
+              initial={prefersReduced ? false : { opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.75, delay: 0.26, ease: [0.22, 1, 0.36, 1] }}
+              className="mt-6 max-w-lg text-base leading-relaxed text-[#6A5158] sm:text-lg"
+            >
+              {settings.heroSubheading}
+            </motion.p>
+
+            <motion.div
+              initial={prefersReduced ? false : { opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.75, delay: 0.38, ease: [0.22, 1, 0.36, 1] }}
+              className="mt-9 flex flex-col gap-3.5 sm:flex-row sm:items-center"
+            >
+              <Link
+                to="/collection"
+                className="group inline-flex items-center justify-center gap-2.5 bg-[#761B2D] px-8 py-4 text-xs font-medium tracking-[0.18em] text-[#FFF9F0] uppercase transition-all duration-300 hover:bg-[#541322] hover:shadow-[0_14px_30px_rgba(84,19,34,0.22)]"
+              >
+                Explore Our Collection
+                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+              </Link>
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2.5 border border-[#D6AD62] bg-white px-7 py-4 text-xs font-medium tracking-[0.18em] text-[#541322] uppercase transition-all duration-300 hover:bg-[#F4EBDD]"
+              >
+                <MessageCircle className="h-4 w-4 text-[#25D366]" />
+                Enquire on WhatsApp
+              </a>
+            </motion.div>
+
+            {/* Trust Micro-Line */}
+            <motion.div
+              initial={prefersReduced ? false : { opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.8, delay: 0.55 }}
+              className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-[#D6AD62]/30 pt-6 text-xs tracking-[0.1em] text-[#6A5158] uppercase"
+            >
+              <span className="inline-flex items-center gap-1.5">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#D6AD62]" />
+                Handcrafted to Order
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#D6AD62]" />
+                Custom Notes & Themes
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#D6AD62]" />
+                WhatsApp Concierge
+              </span>
+            </motion.div>
+          </div>
+
+          {/* Asymmetric Editorial Image Composition */}
+          <div className="relative lg:col-span-6">
+            <motion.div
+              initial={prefersReduced ? false : { opacity: 0, scale: 0.96 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.95, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+              className="relative mx-auto max-w-lg lg:max-w-none"
+            >
+              {/* Gold offset decorative frame */}
+              <div
+                aria-hidden="true"
+                className="absolute -top-4 -right-4 bottom-6 left-6 border border-[#D6AD62]/55 sm:-top-5 sm:-right-5"
+              />
+
+              {/* Primary Hero Bouquet Photograph */}
+              <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#F4EBDD] shadow-[0_24px_60px_rgba(84,19,34,0.14)]">
+                <img
+                  src="/images/hero-bouquet.jpg"
+                  alt="Signature handmade burgundy chocolate bouquet by Ruchi Creation"
+                  className="h-full w-full object-cover"
+                />
+              </div>
+
+              {/* Floating Logo Medallion Card */}
+              <motion.div
+                animate={prefersReduced ? undefined : { y: [0, -8, 0] }}
+                transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
+                className="absolute -bottom-6 -left-3 flex items-center gap-3.5 border border-[#D6AD62]/60 bg-[#FFF9F0]/95 p-3 pr-5 shadow-[0_14px_38px_rgba(84,19,34,0.14)] backdrop-blur-sm sm:-left-8 sm:p-3.5 sm:pr-6"
+              >
+                <img
+                  src={BRAND_LOGO_PATH}
+                  alt="Ruchi Creation Medallion"
+                  className="h-14 w-14 rounded-full object-cover ring-1 ring-[#D6AD62]/60"
+                />
+                <div>
+                  <p className="font-display text-sm font-semibold text-[#541322]">
+                    {settings.brandName}
+                  </p>
+                  <p className="text-[10px] tracking-[0.2em] text-[#761B2D] uppercase">
+                    Gifting Moments
+                  </p>
+                </div>
+              </motion.div>
+
+              {/* Floating Secondary Inset Image (Desktop) */}
+              <div className="absolute top-10 -right-8 hidden w-36 overflow-hidden border-4 border-[#FFF9F0] shadow-xl xl:block">
+                <img
+                  src="/images/cat-bride-groom.jpg"
+                  alt="Luxury wedding gift hamper"
+                  className="aspect-square w-full object-cover"
+                />
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* ================================================================
+          2. WELCOME / INTRODUCTION SECTION
+      ================================================================ */}
+      <section className="relative bg-white py-20 sm:py-28">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-14 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+          <Reveal className="lg:col-span-6">
+            <div className="relative">
+              <div className="aspect-[5/4] overflow-hidden bg-[#F4EBDD]">
+                <img
+                  src="/images/intro-craft.jpg"
+                  alt="Carefully curated Ruchi Creation gift presentation"
+                  loading="lazy"
+                  className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
+                />
+              </div>
+              <div className="absolute -right-4 -bottom-4 hidden border border-[#D6AD62]/60 bg-[#541322] px-6 py-4 text-[#FFF9F0] sm:block">
+                <p className="font-serif-editorial text-2xl italic text-[#E8CC91]">
+                  Crafted with heart
+                </p>
+              </div>
+            </div>
+          </Reveal>
+
+          <Reveal delay={0.12} className="lg:col-span-6 lg:pl-6">
+            <p className="text-xs font-medium tracking-[0.26em] text-[#761B2D] uppercase">
+              Our Philosophy
+            </p>
+            <h2 className="mt-4 font-display text-4xl leading-tight font-medium text-[#541322] sm:text-5xl">
+              Welcome to Ruchi Creation
+            </h2>
+            <div className="my-6 h-[1.5px] w-20 bg-[#D6AD62]" />
+            <p className="text-base leading-relaxed text-[#6A5158] sm:text-[17px]">
+              At Ruchi Creation, we believe every special moment deserves something extraordinary.
+              From delightful chocolate bouquets to personalized gifts, we create thoughtful
+              surprises that bring smiles and make memories last forever.
+            </p>
+            <p className="mt-4 text-sm leading-relaxed text-[#6A5158]/90">
+              Whether you are celebrating a milestone anniversary, welcoming a newlywed couple, or
+              simply reminding someone they are loved, each creation is hand-wrapped in signature
+              tones of burgundy, warm ivory, and champagne gold.
+            </p>
+
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <Link
+                to="/collection"
+                className="group inline-flex items-center gap-2 border-b border-[#761B2D] pb-1.5 text-xs font-medium tracking-[0.2em] text-[#541322] uppercase transition-colors hover:border-[#D6AD62] hover:text-[#761B2D]"
+              >
+                Explore the Collection
+                <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+              </Link>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ================================================================
+          3. EXPLORE OUR COLLECTIONS — 6 Category Showcase Cards
+      ================================================================ */}
+      <section className="relative bg-[#F4EBDD]/55 py-20 sm:py-28">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <Reveal className="mx-auto max-w-2xl text-center">
+            <p className="text-xs font-medium tracking-[0.26em] text-[#761B2D] uppercase">
+              Curated Categories
+            </p>
+            <h2 className="mt-3 font-display text-4xl font-medium text-[#541322] sm:text-5xl">
+              Find the Perfect Gift
+            </h2>
+            <p className="mt-4 text-sm leading-relaxed text-[#6A5158] sm:text-base">
+              Six signature collections handcrafted to suit every personality, celebration, and
+              heartfelt gesture.
+            </p>
+          </Reveal>
+
+          <div className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+            {featuredCategories.map((cat, idx) => (
+              <Reveal key={cat.id} delay={idx * 0.06}>
+                <Link
+                  to={`/collection?category=${encodeURIComponent(cat.slug)}`}
+                  className="group flex h-full flex-col border border-[#D6AD62]/30 bg-white transition-all duration-500 hover:border-[#D6AD62] hover:shadow-[0_18px_42px_rgba(84,19,34,0.08)]"
+                >
+                  <div className="relative aspect-[4/3] overflow-hidden bg-[#F4EBDD]">
+                    <img
+                      src={optimizeImageUrl(cat.imageUrl, 720)}
+                      alt={cat.name}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                    />
+                  </div>
+                  <div className="flex flex-1 flex-col p-6">
+                    <h3 className="font-display text-2xl font-medium text-[#541322] transition-colors group-hover:text-[#761B2D]">
+                      {cat.name}
+                    </h3>
+                    <p className="mt-2.5 text-sm leading-relaxed text-[#6A5158]">
+                      {cat.description}
+                    </p>
+                    <span className="mt-auto inline-flex items-center gap-2 pt-5 text-[11px] font-medium tracking-[0.2em] text-[#761B2D] uppercase">
+                      Explore Collection
+                      <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+                    </span>
+                  </div>
+                </Link>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ================================================================
+          4. FEATURED PRODUCTS — Dynamic Catalogue Showcase
+      ================================================================ */}
+      <section className="bg-[#FFF9F0] py-20 sm:py-28">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
+            <Reveal>
+              <p className="text-xs font-medium tracking-[0.26em] text-[#761B2D] uppercase">
+                Signature Showcase
+              </p>
+              <h2 className="mt-3 font-display text-4xl font-medium text-[#541322] sm:text-5xl">
+                Made to Make Them Smile
+              </h2>
+            </Reveal>
+
+            <Reveal delay={0.1}>
+              <Link
+                to="/collection"
+                className="group inline-flex items-center gap-2 border border-[#761B2D] px-6 py-3 text-xs font-medium tracking-[0.18em] text-[#761B2D] uppercase transition-colors hover:bg-[#761B2D] hover:text-[#FFF9F0]"
+              >
+                View All Creations
+                <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+              </Link>
+            </Reveal>
+          </div>
+
+          {hasDemoProducts && (
+            <p className="mt-6 border-l-2 border-[#D6AD62] bg-[#F4EBDD]/70 px-4 py-2.5 text-xs text-[#541322]">
+              Showing clearly labeled <strong>demo sample creations</strong> for preview. Replace or
+              add your real inventory anytime from the{' '}
+              <Link to="/admin" className="underline underline-offset-2 hover:text-[#761B2D]">
+                Admin Dashboard
+              </Link>
+              .
+            </p>
+          )}
+
+          <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+            {featuredProducts.map((product, idx) => (
+              <ProductCard
+                key={product.id}
+                product={product}
+                index={idx}
+                onViewDetails={setSelectedProduct}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ================================================================
+          5. WHY CHOOSE RUCHI CREATION — Editorial Pillars
+      ================================================================ */}
+      <section className="relative bg-[#541322] py-20 text-[#FFF9F0] sm:py-28">
+        <div className="gold-rule absolute top-0 right-0 left-0" />
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <Reveal className="mx-auto max-w-2xl text-center">
+            <p className="text-xs font-medium tracking-[0.26em] text-[#E8CC91] uppercase">
+              The Boutique Difference
+            </p>
+            <h2 className="mt-3 font-display text-4xl font-medium text-[#FFF9F0] sm:text-5xl">
+              Because Every Little Detail Matters.
+            </h2>
+          </Reveal>
+
+          <div className="mt-14 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            {WHY_CHOOSE_FEATURES.map((feature, idx) => {
+              const Icon = FEATURE_ICONS[idx % FEATURE_ICONS.length];
+              return (
+                <Reveal key={feature.number} delay={idx * 0.08}>
+                  <div className="h-full border border-[#D6AD62]/25 bg-[#761B2D]/35 p-7 transition-colors duration-300 hover:border-[#D6AD62]/70">
+                    <div className="flex items-center justify-between">
+                      <span className="font-serif-editorial text-3xl text-[#E8CC91]">
+                        {feature.number}
+                      </span>
+                      <Icon className="h-5 w-5 text-[#E8CC91]" strokeWidth={1.5} />
+                    </div>
+                    <h3 className="mt-6 font-display text-xl font-medium text-[#FFF9F0]">
+                      {feature.title}
+                    </h3>
+                    <p className="mt-3 text-sm leading-relaxed text-[#FFF9F0]/75">
+                      {feature.description}
+                    </p>
+                  </div>
+                </Reveal>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* ================================================================
+          6. OCCASIONS SECTION — Editorial Mosaic
+      ================================================================ */}
+      <section className="bg-white py-20 sm:py-28">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <Reveal className="mx-auto max-w-2xl text-center">
+            <p className="text-xs font-medium tracking-[0.26em] text-[#761B2D] uppercase">
+              For Life’s Finest Chapters
+            </p>
+            <h2 className="mt-3 font-display text-4xl font-medium text-[#541322] sm:text-5xl">
+              Celebrate Every Beautiful Moment
+            </h2>
+          </Reveal>
+
+          <div className="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {OCCASIONS.map((occasion, idx) => (
+              <Reveal key={occasion.id} delay={idx * 0.06}>
+                <Link
+                  to={`/collection?search=${encodeURIComponent(occasion.title.split(' ')[0])}`}
+                  className="group relative block aspect-[4/5] overflow-hidden bg-[#F4EBDD]"
+                >
+                  <img
+                    src={occasion.image}
+                    alt={occasion.title}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#352329]/85 via-[#352329]/25 to-transparent" />
+                  <div className="absolute right-0 bottom-0 left-0 p-7 text-[#FFF9F0]">
+                    <p className="text-[10px] tracking-[0.26em] text-[#E8CC91] uppercase">
+                      Occasion
+                    </p>
+                    <h3 className="mt-1.5 font-display text-2xl font-medium sm:text-3xl">
+                      {occasion.title}
+                    </h3>
+                    <p className="mt-2 max-w-xs text-sm text-[#FFF9F0]/80">{occasion.subtitle}</p>
+                  </div>
+                </Link>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ================================================================
+          7. GALLERY / OUR CREATIONS — Masonry Lightbox
+      ================================================================ */}
+      <section className="bg-[#FFF9F0] py-20 sm:py-28">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <Reveal className="mx-auto max-w-2xl text-center">
+            <p className="text-xs font-medium tracking-[0.26em] text-[#761B2D] uppercase">
+              Studio Showcase
+            </p>
+            <h2 className="mt-3 font-display text-4xl font-medium text-[#541322] sm:text-5xl">
+              A Little Peek Into Our Creations
+            </h2>
+            <p className="mt-3 text-sm text-[#6A5158]">
+              Select any photograph to view it in full detail.
+            </p>
+          </Reveal>
+
+          <div className="mt-14 columns-1 gap-5 space-y-5 sm:columns-2 lg:columns-4">
+            {GALLERY_ITEMS.map((item, idx) => (
+              <Reveal key={item.src + idx} delay={idx * 0.04} className="break-inside-avoid">
+                <button
+                  type="button"
+                  onClick={() => setLightboxIndex(idx)}
+                  className="group relative block w-full cursor-pointer overflow-hidden border border-[#D6AD62]/25 bg-[#F4EBDD] text-left"
+                  aria-label={`Open ${item.caption} in lightbox`}
+                >
+                  <img
+                    src={item.src}
+                    alt={item.caption}
+                    loading="lazy"
+                    className={`w-full object-cover transition-transform duration-700 group-hover:scale-105 ${
+                      idx % 3 === 0 ? 'aspect-[3/4]' : idx % 2 === 0 ? 'aspect-square' : 'aspect-[4/5]'
+                    }`}
+                  />
+                  <div className="absolute inset-0 flex items-end bg-gradient-to-t from-[#541322]/75 via-transparent to-transparent p-4 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                    <span className="font-serif-editorial text-base text-[#FFF9F0]">
+                      {item.caption}
+                    </span>
+                  </div>
+                </button>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ================================================================
+          8. TESTIMONIALS — Toggleable from Admin Settings
+      ================================================================ */}
+      {settings.showTestimonials && (
+        <section className="border-t border-[#D6AD62]/25 bg-white py-20 sm:py-28">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <Reveal className="mx-auto max-w-2xl text-center">
+              <p className="text-xs font-medium tracking-[0.26em] text-[#761B2D] uppercase">
+                Kind Words
+              </p>
+              <h2 className="mt-3 font-display text-4xl font-medium text-[#541322] sm:text-5xl">
+                Love Shared, Smiles Created
+              </h2>
+              <p className="mt-2 text-[11px] tracking-[0.12em] text-[#6A5158]/80 uppercase">
+                Placeholder reviews shown during setup — toggle off in Admin → Settings anytime
+              </p>
+            </Reveal>
+
+            <div className="mt-14 grid grid-cols-1 gap-8 md:grid-cols-3">
+              {DEMO_TESTIMONIALS.map((t, idx) => (
+                <Reveal key={t.id} delay={idx * 0.08}>
+                  <figure className="flex h-full flex-col border border-[#D6AD62]/30 bg-[#FFF9F0] p-8">
+                    <Quote className="h-7 w-7 text-[#D6AD62]" strokeWidth={1.3} />
+                    <blockquote className="mt-5 flex-1 font-serif-editorial text-xl leading-relaxed italic text-[#352329]">
+                      “{t.quote}”
+                    </blockquote>
+                    <figcaption className="mt-6 border-t border-[#D6AD62]/25 pt-4">
+                      <p className="font-display text-base font-medium text-[#541322]">{t.name}</p>
+                      <p className="mt-0.5 text-xs tracking-[0.14em] text-[#761B2D]/80 uppercase">
+                        {t.occasion}
+                      </p>
+                    </figcaption>
+                  </figure>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ================================================================
+          9. FINAL CTA SECTION — Deep Burgundy Invitation
+      ================================================================ */}
+      <section className="relative overflow-hidden bg-[#761B2D] py-24 text-center text-[#FFF9F0] sm:py-32">
+        <SparkleField variant="dark" />
+        <div className="relative z-10 mx-auto max-w-3xl px-4 sm:px-6">
+          <Reveal>
+            <p className="text-xs font-medium tracking-[0.28em] text-[#E8CC91] uppercase">
+              Bespoke Enquiries
+            </p>
+            <h2 className="mt-4 font-display text-4xl leading-tight font-medium sm:text-5xl lg:text-6xl">
+              Have Something Special in Mind?
+            </h2>
+            <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-[#FFF9F0]/80 sm:text-lg">
+              Tell us what you’re dreaming of, and let’s create a gift that makes someone smile.
+            </p>
+            <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2.5 bg-[#D6AD62] px-9 py-4 text-xs font-semibold tracking-[0.2em] text-[#541322] uppercase transition-all duration-300 hover:bg-[#E8CC91] hover:shadow-[0_14px_34px_rgba(214,173,98,0.28)]"
+              >
+                <MessageCircle className="h-4 w-4" />
+                Let’s Create Something Special
+              </a>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Modals */}
+      <ProductModal
+        product={selectedProduct}
+        onClose={() => setSelectedProduct(null)}
+        onSelectProduct={setSelectedProduct}
+      />
+      <LightboxModal
+        images={GALLERY_ITEMS}
+        activeIndex={lightboxIndex}
+        onClose={() => setLightboxIndex(null)}
+        onNavigate={setLightboxIndex}
+      />
+    </div>
+  );
+}

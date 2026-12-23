@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+@theme {
+  --color-burgundy: #761B2D;
+  --color-wine: #541322;
+  --color-gold: #D6AD62;
+  --color-gold-soft: #E8CC91;
+  --color-ivory: #FFF9F0;
+  --color-cream: #FFFFFF;
+  --color-beige: #F4EBDD;
+  --color-ink: #352329;
+  --color-ink-muted: #6A5158;
+
+  --font-display: "Playfair Display", "Cormorant Garamond", Georgia, serif;
+  --font-serif: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+:root {
+  color-scheme: light;
+  --rc-burgundy: #761B2D;
+  --rc-wine: #541322;
+  --rc-gold: #D6AD62;
+  --rc-gold-soft: #E8CC91;
+  --rc-ivory: #FFF9F0;
+  --rc-cream: #FFFFFF;
+  --rc-beige: #F4EBDD;
+  --rc-ink: #352329;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  background-color: var(--rc-ivory);
+  color: var(--rc-ink);
+  font-family: var(--font-sans);
+}
+
+body {
+  overflow-x: clip;
+  min-height: 100svh;
+  background-color: var(--rc-ivory);
+  color: var(--rc-ink);
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-display);
+}
+
+.font-serif-editorial {
+  font-family: var(--font-serif);
+}
+
+/* Subtle champagne gold hairline dividers */
+.gold-rule {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, #D6AD62 25%, #E8CC91 50%, #D6AD62 75%, transparent 100%);
+}
+
+/* Elegant editorial grain overlay */
+.paper-texture {
+  background-image: radial-gradient(rgba(118, 27, 45, 0.03) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Respect reduced motion globally */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F4EBDD;
+}
+::-webkit-scrollbar-thumb {
+  background: #C49B55;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #761B2D;
+}
+
+/* Focus visibility */
+:focus-visible {
+  outline: 2px solid #D6AD62;
+  outline-offset: 3px;
+}
+
+/* Dialog backdrop styling */
+dialog::backdrop {
+  background: rgba(53, 35, 41, 0.72);
+  backdrop-filter: blur(6px);
+}
+
+/* Floating gentle keyframes */
+@keyframes rc-float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(2deg); }
+}
+
+@keyframes rc-shimmer {
+  0%, 100% { opacity: 0.35; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
+.animate-rc-float {
+  animation: rc-float 6s ease-in-out infinite;
+}
+
+.animate-rc-shimmer {
+  animation: rc-shimmer 3.6s ease-in-out infinite;
+}
