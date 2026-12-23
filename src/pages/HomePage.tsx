@@ -330,17 +330,6 @@ export function HomePage() {
                 {customGiftSettings.description}
               </p>
 
-              <div className="mt-7 flex flex-wrap gap-2">
-                {customGiftSettings.giftTypes.slice(0, 6).map((type) => (
-                  <span
-                    key={type}
-                    className="border border-[#D6AD62]/40 bg-[#761B2D]/45 px-3 py-1.5 text-[11px] text-[#E8CC91]"
-                  >
-                    {type}
-                  </span>
-                ))}
-              </div>
-
               <div className="mt-9 flex flex-col gap-3 sm:flex-row">
                 <a
                   href={customWhatsAppUrl}
