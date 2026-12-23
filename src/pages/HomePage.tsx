@@ -63,11 +63,21 @@ export function HomePage() {
       {/* ================================================================
           1. HERO SECTION — Asymmetric Editorial Luxury Layout
       ================================================================ */}
-      <section className="relative overflow-hidden bg-[#FFF9F0] pt-10 pb-20 paper-texture sm:pt-14 sm:pb-28 lg:pt-16 lg:pb-32">
+      <section className="relative flex min-h-[82svh] items-center overflow-hidden bg-[#FFF9F0] pt-14 pb-16 paper-texture sm:pt-16 sm:pb-20 lg:block lg:min-h-0 lg:pt-16 lg:pb-32">
+        {/* Mobile-only full-bleed background photo + subtle dark shadow overlay */}
+        <div aria-hidden="true" className="absolute inset-0 lg:hidden">
+          <img
+            src="/images/hero-bouquet.jpg"
+            alt=""
+            className="h-full w-full object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#2A141B]/72 via-[#541322]/58 to-[#2A141B]/82" />
+        </div>
+
         <svg
           aria-hidden="true"
           viewBox="0 0 1440 320"
-          className="pointer-events-none absolute right-0 bottom-0 left-0 w-full opacity-45"
+          className="pointer-events-none absolute right-0 bottom-0 left-0 hidden w-full opacity-45 lg:block"
         >
           <path
             fill="none"
@@ -85,16 +95,16 @@ export function HomePage() {
 
         <SparkleField variant="hero" />
 
-        <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8">
+        <div className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8">
           <div className="lg:col-span-6">
             <motion.div
               initial={prefersReduced ? false : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-              className="inline-flex items-center gap-2.5 border border-[#D6AD62]/55 bg-white/80 px-4 py-1.5 backdrop-blur-xs"
+              className="inline-flex items-center gap-2.5 border border-[#E8CC91]/65 bg-[#541322]/55 px-4 py-1.5 backdrop-blur-sm lg:border-[#D6AD62]/55 lg:bg-white/80 lg:backdrop-blur-xs"
             >
-              <Sparkles className="h-3.5 w-3.5 text-[#D6AD62]" />
-              <span className="text-[11px] font-medium tracking-[0.24em] text-[#761B2D] uppercase">
+              <Sparkles className="h-3.5 w-3.5 text-[#E8CC91] lg:text-[#D6AD62]" />
+              <span className="text-[11px] font-medium tracking-[0.24em] text-[#FFF9F0] uppercase lg:text-[#761B2D]">
                 Personalized Gifting Boutique
               </span>
             </motion.div>
@@ -103,10 +113,10 @@ export function HomePage() {
               initial={prefersReduced ? false : { opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-7 font-display text-5xl leading-[1.08] font-medium tracking-[-0.015em] text-[#541322] sm:text-6xl lg:text-[68px]"
+              className="mt-7 font-display text-5xl leading-[1.08] font-medium tracking-[-0.015em] text-[#FFF9F0] drop-shadow-[0_2px_14px_rgba(0,0,0,0.35)] sm:text-6xl lg:text-[68px] lg:text-[#541322] lg:drop-shadow-none"
             >
               Every Gift Tells a{' '}
-              <span className="font-serif-editorial italic font-normal text-[#761B2D]">
+              <span className="font-serif-editorial italic font-normal text-[#E8CC91] lg:text-[#761B2D]">
                 Beautiful Story.
               </span>
             </motion.h1>
@@ -115,7 +125,7 @@ export function HomePage() {
               initial={prefersReduced ? false : { opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.75, delay: 0.26, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-6 max-w-lg text-base leading-relaxed text-[#6A5158] sm:text-lg"
+              className="mt-6 max-w-lg text-base leading-relaxed text-[#FFF9F0]/90 drop-shadow-[0_1px_10px_rgba(0,0,0,0.35)] sm:text-lg lg:text-[#6A5158] lg:drop-shadow-none"
             >
               {settings.heroSubheading}
             </motion.p>
@@ -128,7 +138,7 @@ export function HomePage() {
             >
               <Link
                 to="/collection"
-                className="group inline-flex items-center justify-center gap-2.5 bg-[#761B2D] px-8 py-4 text-xs font-medium tracking-[0.18em] text-[#FFF9F0] uppercase transition-all duration-300 hover:bg-[#541322] hover:shadow-[0_14px_30px_rgba(84,19,34,0.22)]"
+                className="group inline-flex items-center justify-center gap-2.5 bg-[#761B2D] px-8 py-4 text-xs font-medium tracking-[0.18em] text-[#FFF9F0] uppercase shadow-[0_10px_28px_rgba(0,0,0,0.28)] transition-all duration-300 hover:bg-[#541322] lg:shadow-none lg:hover:shadow-[0_14px_30px_rgba(84,19,34,0.22)]"
               >
                 Explore Our Collection
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -137,7 +147,7 @@ export function HomePage() {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2.5 border border-[#D6AD62] bg-white px-7 py-4 text-xs font-medium tracking-[0.18em] text-[#541322] uppercase transition-all duration-300 hover:bg-[#F4EBDD]"
+                className="inline-flex items-center justify-center gap-2.5 border border-[#E8CC91]/80 bg-[#FFF9F0]/95 px-7 py-4 text-xs font-medium tracking-[0.18em] text-[#541322] uppercase backdrop-blur-xs transition-all duration-300 hover:bg-[#F4EBDD] lg:border-[#D6AD62] lg:bg-white"
               >
                 <MessageCircle className="h-4 w-4 text-[#25D366]" />
                 Enquire on WhatsApp
@@ -148,24 +158,24 @@ export function HomePage() {
               initial={prefersReduced ? false : { opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.8, delay: 0.55 }}
-              className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-[#D6AD62]/30 pt-6 text-xs tracking-[0.1em] text-[#6A5158] uppercase"
+              className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-[#E8CC91]/35 pt-6 text-xs tracking-[0.1em] text-[#FFF9F0]/90 uppercase lg:border-[#D6AD62]/30 lg:text-[#6A5158]"
             >
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#D6AD62]" />
+                <span className="h-1.5 w-1.5 rounded-full bg-[#E8CC91] lg:bg-[#D6AD62]" />
                 Handcrafted to Order
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#D6AD62]" />
+                <span className="h-1.5 w-1.5 rounded-full bg-[#E8CC91] lg:bg-[#D6AD62]" />
                 3 Collections · 33 Categories
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#D6AD62]" />
+                <span className="h-1.5 w-1.5 rounded-full bg-[#E8CC91] lg:bg-[#D6AD62]" />
                 WhatsApp Concierge
               </span>
             </motion.div>
           </div>
 
-          <div className="relative lg:col-span-6">
+          <div className="relative hidden lg:col-span-6 lg:block">
             <motion.div
               initial={prefersReduced ? false : { opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
