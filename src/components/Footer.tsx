@@ -5,12 +5,12 @@ import { useCatalogue } from '@/hooks/useCatalogue';
 import { buildWhatsAppUrl } from '@/utils/whatsapp';
 
 export function Footer() {
-  const { categories, settings } = useCatalogue();
+  const { collections, settings, customGiftSettings } = useCatalogue();
   const whatsappUrl = buildWhatsAppUrl({ whatsappNumber: settings.whatsappNumber });
+  const activeCollections = collections.filter((c) => c.isActive !== false);
 
   return (
     <footer className="relative overflow-hidden bg-[#541322] text-[#FFF9F0]">
-      {/* Subtle gold top hairline */}
       <div className="gold-rule" />
 
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
@@ -33,8 +33,8 @@ export function Footer() {
               </div>
             </Link>
             <p className="mt-6 max-w-sm text-sm leading-relaxed text-[#FFF9F0]/75">
-              Crafting bespoke chocolate bouquets, snack arrangements, money bouquets, and heirloom
-              gift hampers designed to make every celebration deeply memorable.
+              Crafting bespoke bouquets, gift hampers, festive arrangements, and personalized
+              creations designed to make every celebration deeply memorable.
             </p>
             <div className="mt-6 flex items-center gap-3">
               <a
@@ -78,9 +78,16 @@ export function Footer() {
               </li>
               <li>
                 <Link to="/collection" className="transition-colors hover:text-[#E8CC91]">
-                  Our Collection
+                  All Gifts
                 </Link>
               </li>
+              {customGiftSettings.isEnabled && (
+                <li>
+                  <Link to="/custom-gifts" className="transition-colors hover:text-[#E8CC91]">
+                    Custom Gifts
+                  </Link>
+                </li>
+              )}
               <li>
                 <Link to="/about" className="transition-colors hover:text-[#E8CC91]">
                   About Us
@@ -88,28 +95,38 @@ export function Footer() {
               </li>
               <li>
                 <Link to="/contact" className="transition-colors hover:text-[#E8CC91]">
-                  Contact & Enquiries
+                  Contact
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Categories Column */}
+          {/* Main Collections Column */}
           <div className="lg:col-span-3">
             <h3 className="text-xs font-medium tracking-[0.22em] text-[#E8CC91] uppercase">
-              Collections
+              Main Collections
             </h3>
-            <ul className="mt-5 grid grid-cols-1 gap-2.5 text-sm text-[#FFF9F0]/75">
-              {categories.slice(0, 6).map((cat) => (
-                <li key={cat.id}>
+            <ul className="mt-5 space-y-3 text-sm text-[#FFF9F0]/75">
+              {activeCollections.map((col) => (
+                <li key={col.id}>
                   <Link
-                    to={`/collection?category=${encodeURIComponent(cat.slug)}`}
+                    to={`/collections/${col.slug}`}
                     className="transition-colors hover:text-[#E8CC91]"
                   >
-                    {cat.name}
+                    {col.name}
                   </Link>
                 </li>
               ))}
+              {customGiftSettings.isEnabled && (
+                <li>
+                  <Link
+                    to="/custom-gifts"
+                    className="text-[#E8CC91]/90 transition-colors hover:text-[#E8CC91]"
+                  >
+                    Personalized Creations →
+                  </Link>
+                </li>
+              )}
             </ul>
           </div>
 

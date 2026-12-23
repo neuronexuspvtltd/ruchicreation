@@ -1,8 +1,8 @@
 import { motion } from 'framer-motion';
-import { Eye, MessageCircle } from 'lucide-react';
+import { Eye, MessageCircle, Sparkles } from 'lucide-react';
 import { Product } from '@/types';
 import { useCatalogue } from '@/hooks/useCatalogue';
-import { buildWhatsAppUrl, formatPrice } from '@/utils/whatsapp';
+import { buildWhatsAppUrl, getPriceDisplay } from '@/utils/whatsapp';
 import { optimizeImageUrl } from '@/utils/image';
 import { cn } from '@/utils/cn';
 
@@ -14,7 +14,11 @@ interface ProductCardProps {
 
 export function ProductCard({ product, onViewDetails, index = 0 }: ProductCardProps) {
   const { settings } = useCatalogue();
-  const formattedPrice = formatPrice(product.price);
+  const priceDisplay = getPriceDisplay({
+    pricingType: product.pricingType,
+    price: product.price,
+    startingPrice: product.startingPrice,
+  });
   const productUrl =
     typeof window !== 'undefined'
       ? `${window.location.origin}/collection/${product.slug}`
@@ -89,9 +93,17 @@ export function ProductCard({ product, onViewDetails, index = 0 }: ProductCardPr
 
       {/* Card Body */}
       <div className="flex flex-1 flex-col p-5">
-        <p className="text-[10px] font-medium tracking-[0.22em] text-[#761B2D] uppercase">
-          {product.categoryName}
-        </p>
+        <div className="flex items-center justify-between gap-2">
+          <p className="truncate text-[10px] font-medium tracking-[0.22em] text-[#761B2D] uppercase">
+            {product.categoryName}
+          </p>
+          {product.isCustomizable && (
+            <span className="inline-flex shrink-0 items-center gap-1 text-[10px] text-[#B58932]">
+              <Sparkles className="h-3 w-3" />
+              Custom
+            </span>
+          )}
+        </div>
 
         <h3 className="mt-2 font-display text-xl leading-snug font-medium text-[#352329] transition-colors group-hover:text-[#761B2D]">
           <button
@@ -108,14 +120,22 @@ export function ProductCard({ product, onViewDetails, index = 0 }: ProductCardPr
         </p>
 
         <div className="mt-auto pt-5">
-          {formattedPrice && (
-            <p className="mb-3 font-serif-editorial text-lg font-medium text-[#541322]">
-              <span className="mr-1.5 font-sans text-[11px] tracking-[0.12em] text-[#6A5158] uppercase">
-                Starting from
+          <p className="mb-3 font-serif-editorial text-lg font-medium text-[#541322]">
+            {priceDisplay.isNumeric ? (
+              <>
+                {priceDisplay.prefix && (
+                  <span className="mr-1.5 font-sans text-[11px] tracking-[0.12em] text-[#6A5158] uppercase">
+                    {priceDisplay.prefix}
+                  </span>
+                )}
+                {priceDisplay.value}
+              </>
+            ) : (
+              <span className="font-sans text-[11px] font-medium tracking-[0.14em] text-[#761B2D] uppercase">
+                {priceDisplay.label}
               </span>
-              {formattedPrice}
-            </p>
-          )}
+            )}
+          </p>
 
           <div className="grid grid-cols-2 gap-2 border-t border-[#F4EBDD] pt-4">
             <button

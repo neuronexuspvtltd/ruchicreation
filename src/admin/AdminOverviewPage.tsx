@@ -1,27 +1,41 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, CheckCircle2, FolderTree, Package, Star } from 'lucide-react';
+import {
+  ArrowRight,
+  Ban,
+  FolderTree,
+  Layers,
+  Package,
+  Sparkles,
+  Star,
+} from 'lucide-react';
 import { useCatalogue } from '@/hooks/useCatalogue';
 
 export function AdminOverviewPage() {
-  const { products, categories } = useCatalogue();
+  const { collections, categories, products } = useCatalogue();
 
   const totalProducts = products.length;
-  const activeProducts = products.filter((p) => p.available).length;
+  const totalCollections = collections.length;
+  const totalCategories = categories.length;
   const featuredProducts = products.filter((p) => p.featured).length;
-
-  const categoryBreakdown = categories.map((cat) => ({
-    id: cat.id,
-    name: cat.name,
-    count: products.filter((p) => p.categoryId === cat.id).length,
-  }));
-  const maxCount = Math.max(1, ...categoryBreakdown.map((c) => c.count));
+  const customizableProducts = products.filter((p) => p.isCustomizable).length;
+  const unavailableProducts = products.filter((p) => !p.available).length;
 
   const stats = [
     { label: 'Total Products', value: totalProducts, icon: Package, color: 'text-[#761B2D]' },
-    { label: 'Available / Active', value: activeProducts, icon: CheckCircle2, color: 'text-emerald-700' },
-    { label: 'Featured Creations', value: featuredProducts, icon: Star, color: 'text-[#B58932]' },
-    { label: 'Categories', value: categories.length, icon: FolderTree, color: 'text-[#541322]' },
+    { label: 'Total Collections', value: totalCollections, icon: Layers, color: 'text-[#541322]' },
+    { label: 'Total Categories', value: totalCategories, icon: FolderTree, color: 'text-[#541322]' },
+    { label: 'Featured Products', value: featuredProducts, icon: Star, color: 'text-[#B58932]' },
+    { label: 'Customizable Products', value: customizableProducts, icon: Sparkles, color: 'text-[#761B2D]' },
+    { label: 'Unavailable Products', value: unavailableProducts, icon: Ban, color: 'text-[#6A5158]' },
   ];
+
+  const collectionBreakdown = collections.map((col) => ({
+    id: col.id,
+    name: col.name,
+    categoryCount: categories.filter((c) => c.collectionId === col.id).length,
+    productCount: products.filter((p) => p.collectionId === col.id).length,
+  }));
+  const maxProducts = Math.max(1, ...collectionBreakdown.map((c) => c.productCount));
 
   return (
     <div className="space-y-8">
@@ -34,17 +48,26 @@ export function AdminOverviewPage() {
             Welcome Back to Ruchi Creation
           </h1>
         </div>
-        <Link
-          to="/admin/products"
-          className="inline-flex items-center justify-center gap-2 bg-[#761B2D] px-5 py-2.5 text-xs font-medium tracking-[0.16em] text-[#FFF9F0] uppercase hover:bg-[#541322]"
-        >
-          Manage Products
-          <ArrowRight className="h-3.5 w-3.5" />
-        </Link>
+        <div className="flex flex-wrap gap-2">
+          <Link
+            to="/admin/custom-gifts"
+            className="inline-flex items-center justify-center gap-2 border border-[#D6AD62] bg-white px-4 py-2.5 text-xs font-medium tracking-[0.14em] text-[#541322] uppercase hover:bg-[#F4EBDD]"
+          >
+            <Sparkles className="h-3.5 w-3.5 text-[#D6AD62]" />
+            Custom Gifts
+          </Link>
+          <Link
+            to="/admin/products"
+            className="inline-flex items-center justify-center gap-2 bg-[#761B2D] px-5 py-2.5 text-xs font-medium tracking-[0.16em] text-[#FFF9F0] uppercase hover:bg-[#541322]"
+          >
+            Manage Products
+            <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
+        </div>
       </div>
 
-      {/* KPI Cards */}
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
+      {/* 6 KPI Cards */}
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
         {stats.map((s) => {
           const Icon = s.icon;
           return (
@@ -61,31 +84,33 @@ export function AdminOverviewPage() {
         })}
       </div>
 
-      {/* Breakdown by Category */}
+      {/* Breakdown by Main Collection */}
       <div className="border border-[#D6AD62]/30 bg-white p-6 sm:p-8">
         <div className="flex items-center justify-between border-b border-[#F4EBDD] pb-4">
-          <h2 className="font-display text-2xl font-medium text-[#541322]">Products by Category</h2>
+          <h2 className="font-display text-2xl font-medium text-[#541322]">
+            Catalogue by Main Collection
+          </h2>
           <Link
             to="/admin/categories"
             className="text-xs font-medium tracking-[0.14em] text-[#761B2D] uppercase hover:underline"
           >
-            Edit Categories
+            Manage Collections & Categories
           </Link>
         </div>
 
-        <div className="mt-6 space-y-4">
-          {categoryBreakdown.map((item) => (
+        <div className="mt-6 space-y-5">
+          {collectionBreakdown.map((item) => (
             <div key={item.id}>
               <div className="flex items-center justify-between text-sm">
                 <span className="font-medium text-[#352329]">{item.name}</span>
                 <span className="text-xs text-[#6A5158]">
-                  {item.count} {item.count === 1 ? 'item' : 'items'}
+                  {item.categoryCount} categories · {item.productCount} products
                 </span>
               </div>
-              <div className="mt-1.5 h-2 w-full bg-[#F4EBDD]">
+              <div className="mt-1.5 h-2.5 w-full bg-[#F4EBDD]">
                 <div
                   className="h-full bg-gradient-to-r from-[#761B2D] to-[#D6AD62] transition-all duration-500"
-                  style={{ width: `${(item.count / maxCount) * 100}%` }}
+                  style={{ width: `${(item.productCount / maxProducts) * 100}%` }}
                 />
               </div>
             </div>

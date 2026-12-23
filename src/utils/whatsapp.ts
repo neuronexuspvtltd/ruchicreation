@@ -1,4 +1,5 @@
 import { CURRENCY_SYMBOL } from '@/config/siteConfig';
+import { PricingType } from '@/types';
 
 /**
  * Clean WhatsApp phone number to digits only for wa.me links.
@@ -53,6 +54,55 @@ export function formatPrice(price?: number | null): string | null {
     return null;
   }
   return `${CURRENCY_SYMBOL}${price.toLocaleString('en-IN')}`;
+}
+
+export interface PriceDisplay {
+  label: string;
+  prefix?: string;
+  value: string | null;
+  isNumeric: boolean;
+}
+
+/**
+ * Returns structured display text for all four supported pricing modes:
+ * - Fixed Price
+ * - Starting From ₹X
+ * - Price on Enquiry
+ * - Custom Pricing Available
+ */
+export function getPriceDisplay(params: {
+  pricingType?: PricingType;
+  price?: number | null;
+  startingPrice?: number | null;
+}): PriceDisplay {
+  const { pricingType, price, startingPrice } = params;
+
+  if (pricingType === 'enquiry') {
+    return { label: 'Price on Enquiry', value: null, isNumeric: false };
+  }
+  if (pricingType === 'custom') {
+    return { label: 'Custom Pricing Available', value: null, isNumeric: false };
+  }
+  if (pricingType === 'fixed') {
+    const formatted = formatPrice(price);
+    if (formatted) {
+      return { label: formatted, prefix: 'Price', value: formatted, isNumeric: true };
+    }
+    return { label: 'Price on Enquiry', value: null, isNumeric: false };
+  }
+
+  // Default / 'starting_from' — compatible with existing products that only have `price`
+  const num = startingPrice ?? price;
+  const formatted = formatPrice(num);
+  if (formatted) {
+    return {
+      label: `Starting from ${formatted}`,
+      prefix: 'Starting from',
+      value: formatted,
+      isNumeric: true,
+    };
+  }
+  return { label: 'Price on Enquiry', value: null, isNumeric: false };
 }
 
 export function slugify(text: string): string {

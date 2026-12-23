@@ -36,14 +36,14 @@ const GALLERY_ITEMS = [
 ];
 
 export function HomePage() {
-  const { products, categories, settings } = useCatalogue();
+  const { collections, categories, products, settings, customGiftSettings } = useCatalogue();
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const prefersReduced = useReducedMotion();
 
-  const featuredCategories = useMemo(
-    () => categories.filter((c) => c.featured !== false).slice(0, 6),
-    [categories]
+  const activeCollections = useMemo(
+    () => collections.filter((c) => c.isActive !== false).sort((a, b) => a.displayOrder - b.displayOrder),
+    [collections]
   );
 
   const featuredProducts = useMemo(() => {
@@ -53,6 +53,10 @@ export function HomePage() {
 
   const hasDemoProducts = featuredProducts.some((p) => p.isDemo);
   const whatsappUrl = buildWhatsAppUrl({ whatsappNumber: settings.whatsappNumber });
+  const customWhatsAppUrl = buildWhatsAppUrl({
+    whatsappNumber: settings.whatsappNumber,
+    customMessage: customGiftSettings.whatsappMessage,
+  });
 
   return (
     <div className="overflow-x-clip">
@@ -60,7 +64,6 @@ export function HomePage() {
           1. HERO SECTION — Asymmetric Editorial Luxury Layout
       ================================================================ */}
       <section className="relative overflow-hidden bg-[#FFF9F0] pt-10 pb-20 paper-texture sm:pt-14 sm:pb-28 lg:pt-16 lg:pb-32">
-        {/* Decorative Champagne Gold Curve */}
         <svg
           aria-hidden="true"
           viewBox="0 0 1440 320"
@@ -83,7 +86,6 @@ export function HomePage() {
         <SparkleField variant="hero" />
 
         <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8">
-          {/* Editorial Copy Column */}
           <div className="lg:col-span-6">
             <motion.div
               initial={prefersReduced ? false : { opacity: 0, y: 16 }}
@@ -142,7 +144,6 @@ export function HomePage() {
               </a>
             </motion.div>
 
-            {/* Trust Micro-Line */}
             <motion.div
               initial={prefersReduced ? false : { opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -155,7 +156,7 @@ export function HomePage() {
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#D6AD62]" />
-                Custom Notes & Themes
+                3 Collections · 33 Categories
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#D6AD62]" />
@@ -164,7 +165,6 @@ export function HomePage() {
             </motion.div>
           </div>
 
-          {/* Asymmetric Editorial Image Composition */}
           <div className="relative lg:col-span-6">
             <motion.div
               initial={prefersReduced ? false : { opacity: 0, scale: 0.96 }}
@@ -172,13 +172,10 @@ export function HomePage() {
               transition={{ duration: 0.95, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
               className="relative mx-auto max-w-lg lg:max-w-none"
             >
-              {/* Gold offset decorative frame */}
               <div
                 aria-hidden="true"
                 className="absolute -top-4 -right-4 bottom-6 left-6 border border-[#D6AD62]/55 sm:-top-5 sm:-right-5"
               />
-
-              {/* Primary Hero Bouquet Photograph */}
               <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#F4EBDD] shadow-[0_24px_60px_rgba(84,19,34,0.14)]">
                 <img
                   src="/images/hero-bouquet.jpg"
@@ -187,7 +184,6 @@ export function HomePage() {
                 />
               </div>
 
-              {/* Floating Logo Medallion Card */}
               <motion.div
                 animate={prefersReduced ? undefined : { y: [0, -8, 0] }}
                 transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
@@ -208,7 +204,6 @@ export function HomePage() {
                 </div>
               </motion.div>
 
-              {/* Floating Secondary Inset Image (Desktop) */}
               <div className="absolute top-10 -right-8 hidden w-36 overflow-hidden border-4 border-[#FFF9F0] shadow-xl xl:block">
                 <img
                   src="/images/cat-bride-groom.jpg"
@@ -222,111 +217,137 @@ export function HomePage() {
       </section>
 
       {/* ================================================================
-          2. WELCOME / INTRODUCTION SECTION
+          2. EXPLORE OUR 3 MAIN COLLECTIONS — Prominent Showcase
       ================================================================ */}
       <section className="relative bg-white py-20 sm:py-28">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-14 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
-          <Reveal className="lg:col-span-6">
-            <div className="relative">
-              <div className="aspect-[5/4] overflow-hidden bg-[#F4EBDD]">
-                <img
-                  src="/images/intro-craft.jpg"
-                  alt="Carefully curated Ruchi Creation gift presentation"
-                  loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
-                />
-              </div>
-              <div className="absolute -right-4 -bottom-4 hidden border border-[#D6AD62]/60 bg-[#541322] px-6 py-4 text-[#FFF9F0] sm:block">
-                <p className="font-serif-editorial text-2xl italic text-[#E8CC91]">
-                  Crafted with heart
-                </p>
-              </div>
-            </div>
-          </Reveal>
-
-          <Reveal delay={0.12} className="lg:col-span-6 lg:pl-6">
-            <p className="text-xs font-medium tracking-[0.26em] text-[#761B2D] uppercase">
-              Our Philosophy
-            </p>
-            <h2 className="mt-4 font-display text-4xl leading-tight font-medium text-[#541322] sm:text-5xl">
-              Welcome to Ruchi Creation
-            </h2>
-            <div className="my-6 h-[1.5px] w-20 bg-[#D6AD62]" />
-            <p className="text-base leading-relaxed text-[#6A5158] sm:text-[17px]">
-              At Ruchi Creation, we believe every special moment deserves something extraordinary.
-              From delightful chocolate bouquets to personalized gifts, we create thoughtful
-              surprises that bring smiles and make memories last forever.
-            </p>
-            <p className="mt-4 text-sm leading-relaxed text-[#6A5158]/90">
-              Whether you are celebrating a milestone anniversary, welcoming a newlywed couple, or
-              simply reminding someone they are loved, each creation is hand-wrapped in signature
-              tones of burgundy, warm ivory, and champagne gold.
-            </p>
-
-            <div className="mt-8 flex flex-wrap items-center gap-4">
-              <Link
-                to="/collection"
-                className="group inline-flex items-center gap-2 border-b border-[#761B2D] pb-1.5 text-xs font-medium tracking-[0.2em] text-[#541322] uppercase transition-colors hover:border-[#D6AD62] hover:text-[#761B2D]"
-              >
-                Explore the Collection
-                <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
-              </Link>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* ================================================================
-          3. EXPLORE OUR COLLECTIONS — 6 Category Showcase Cards
-      ================================================================ */}
-      <section className="relative bg-[#F4EBDD]/55 py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal className="mx-auto max-w-2xl text-center">
             <p className="text-xs font-medium tracking-[0.26em] text-[#761B2D] uppercase">
-              Curated Categories
+              Signature Catalogue
             </p>
             <h2 className="mt-3 font-display text-4xl font-medium text-[#541322] sm:text-5xl">
               Find the Perfect Gift
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-[#6A5158] sm:text-base">
-              Six signature collections handcrafted to suit every personality, celebration, and
-              heartfelt gesture.
+              Explore our three curated collections covering handcrafted bouquets, luxury gift
+              hampers, and traditional festive creations.
             </p>
           </Reveal>
 
-          <div className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
-            {featuredCategories.map((cat, idx) => (
-              <Reveal key={cat.id} delay={idx * 0.06}>
-                <Link
-                  to={`/collection?category=${encodeURIComponent(cat.slug)}`}
-                  className="group flex h-full flex-col border border-[#D6AD62]/30 bg-white transition-all duration-500 hover:border-[#D6AD62] hover:shadow-[0_18px_42px_rgba(84,19,34,0.08)]"
-                >
-                  <div className="relative aspect-[4/3] overflow-hidden bg-[#F4EBDD]">
-                    <img
-                      src={optimizeImageUrl(cat.imageUrl, 720)}
-                      alt={cat.name}
-                      loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                    />
-                  </div>
-                  <div className="flex flex-1 flex-col p-6">
-                    <h3 className="font-display text-2xl font-medium text-[#541322] transition-colors group-hover:text-[#761B2D]">
-                      {cat.name}
-                    </h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-[#6A5158]">
-                      {cat.description}
-                    </p>
-                    <span className="mt-auto inline-flex items-center gap-2 pt-5 text-[11px] font-medium tracking-[0.2em] text-[#761B2D] uppercase">
-                      Explore Collection
-                      <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
-                    </span>
-                  </div>
-                </Link>
-              </Reveal>
-            ))}
+          <div className="mt-14 grid grid-cols-1 gap-7 lg:grid-cols-3">
+            {activeCollections.map((col, idx) => {
+              const catCount = categories.filter(
+                (c) => c.collectionId === col.id && c.isActive !== false
+              ).length;
+              return (
+                <Reveal key={col.id} delay={idx * 0.08}>
+                  <Link
+                    to={`/collections/${col.slug}`}
+                    className="group flex h-full flex-col border border-[#D6AD62]/35 bg-[#FFF9F0]/45 transition-all duration-500 hover:border-[#D6AD62] hover:shadow-[0_20px_48px_rgba(84,19,34,0.1)]"
+                  >
+                    <div className="relative aspect-[4/3] overflow-hidden bg-[#F4EBDD]">
+                      <img
+                        src={optimizeImageUrl(col.coverImage, 800)}
+                        alt={col.name}
+                        loading="lazy"
+                        className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                      />
+                      <span className="absolute top-3 right-3 border border-[#D6AD62]/70 bg-[#541322]/90 px-3 py-1 text-[10px] font-medium tracking-[0.16em] text-[#E8CC91] uppercase">
+                        {catCount} Categories
+                      </span>
+                    </div>
+                    <div className="flex flex-1 flex-col p-7">
+                      <h3 className="font-display text-2xl font-medium text-[#541322] transition-colors group-hover:text-[#761B2D] sm:text-3xl">
+                        {col.name}
+                      </h3>
+                      <p className="mt-3 text-sm leading-relaxed text-[#6A5158]">
+                        {col.description}
+                      </p>
+                      <span className="mt-auto inline-flex items-center gap-2 pt-6 text-[11px] font-medium tracking-[0.2em] text-[#761B2D] uppercase">
+                        Explore Collection
+                        <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+                      </span>
+                    </div>
+                  </Link>
+                </Reveal>
+              );
+            })}
           </div>
         </div>
       </section>
+
+      {/* ================================================================
+          3. CUSTOM GIFT HIGHLIGHT — "Your Imagination. Our Creation."
+      ================================================================ */}
+      {customGiftSettings.isEnabled && (
+        <section className="relative overflow-hidden bg-[#541322] py-20 text-[#FFF9F0] sm:py-26">
+          <SparkleField variant="dark" />
+          <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+            <Reveal className="lg:col-span-6">
+              <p className="inline-flex items-center gap-2 text-xs font-medium tracking-[0.26em] text-[#E8CC91] uppercase">
+                <Sparkles className="h-3.5 w-3.5" />
+                Personalized Creations
+              </p>
+              <h2 className="mt-4 font-display text-4xl leading-tight font-medium sm:text-5xl">
+                {customGiftSettings.heading}
+              </h2>
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-[#FFF9F0]/80">
+                {customGiftSettings.description}
+              </p>
+
+              <div className="mt-7 flex flex-wrap gap-2">
+                {customGiftSettings.giftTypes.slice(0, 6).map((type) => (
+                  <span
+                    key={type}
+                    className="border border-[#D6AD62]/40 bg-[#761B2D]/45 px-3 py-1.5 text-[11px] text-[#E8CC91]"
+                  >
+                    {type}
+                  </span>
+                ))}
+              </div>
+
+              <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+                <a
+                  href={customWhatsAppUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 bg-[#D6AD62] px-7 py-3.5 text-xs font-semibold tracking-[0.18em] text-[#541322] uppercase transition-colors hover:bg-[#E8CC91]"
+                >
+                  <MessageCircle className="h-4 w-4" />
+                  Create Your Custom Gift
+                </a>
+                <Link
+                  to="/custom-gifts"
+                  className="inline-flex items-center justify-center gap-2 border border-[#E8CC91]/55 px-7 py-3.5 text-xs font-medium tracking-[0.18em] text-[#FFF9F0] uppercase transition-colors hover:bg-[#761B2D]"
+                >
+                  Share Idea Form
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
+            </Reveal>
+
+            <Reveal delay={0.12} className="lg:col-span-6">
+              <div className="grid grid-cols-2 gap-4">
+                {customGiftSettings.showcaseImages.slice(0, 4).map((img, i) => (
+                  <div
+                    key={img + i}
+                    className={`overflow-hidden border border-[#D6AD62]/40 ${
+                      i % 2 === 1 ? 'mt-6' : ''
+                    }`}
+                  >
+                    <img
+                      src={optimizeImageUrl(img, 500)}
+                      alt={`Custom creation ${i + 1}`}
+                      loading="lazy"
+                      className="aspect-[4/5] w-full object-cover transition-transform duration-700 hover:scale-105"
+                    />
+                  </div>
+                ))}
+              </div>
+            </Reveal>
+          </div>
+        </section>
+      )}
 
       {/* ================================================================
           4. FEATURED PRODUCTS — Dynamic Catalogue Showcase
@@ -356,8 +377,8 @@ export function HomePage() {
 
           {hasDemoProducts && (
             <p className="mt-6 border-l-2 border-[#D6AD62] bg-[#F4EBDD]/70 px-4 py-2.5 text-xs text-[#541322]">
-              Showing clearly labeled <strong>demo sample creations</strong> for preview. Replace or
-              add your real inventory anytime from the{' '}
+              Showing clearly labeled <strong>demo sample creations</strong> without invented
+              prices. Manage real products & pricing anytime from the{' '}
               <Link to="/admin" className="underline underline-offset-2 hover:text-[#761B2D]">
                 Admin Dashboard
               </Link>
@@ -381,34 +402,33 @@ export function HomePage() {
       {/* ================================================================
           5. WHY CHOOSE RUCHI CREATION — Editorial Pillars
       ================================================================ */}
-      <section className="relative bg-[#541322] py-20 text-[#FFF9F0] sm:py-28">
-        <div className="gold-rule absolute top-0 right-0 left-0" />
+      <section className="relative bg-[#F4EBDD]/60 py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal className="mx-auto max-w-2xl text-center">
-            <p className="text-xs font-medium tracking-[0.26em] text-[#E8CC91] uppercase">
+            <p className="text-xs font-medium tracking-[0.26em] text-[#761B2D] uppercase">
               The Boutique Difference
             </p>
-            <h2 className="mt-3 font-display text-4xl font-medium text-[#FFF9F0] sm:text-5xl">
+            <h2 className="mt-3 font-display text-4xl font-medium text-[#541322] sm:text-5xl">
               Because Every Little Detail Matters.
             </h2>
           </Reveal>
 
-          <div className="mt-14 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {WHY_CHOOSE_FEATURES.map((feature, idx) => {
               const Icon = FEATURE_ICONS[idx % FEATURE_ICONS.length];
               return (
                 <Reveal key={feature.number} delay={idx * 0.08}>
-                  <div className="h-full border border-[#D6AD62]/25 bg-[#761B2D]/35 p-7 transition-colors duration-300 hover:border-[#D6AD62]/70">
+                  <div className="h-full border border-[#D6AD62]/35 bg-white p-7 transition-colors duration-300 hover:border-[#761B2D]">
                     <div className="flex items-center justify-between">
-                      <span className="font-serif-editorial text-3xl text-[#E8CC91]">
+                      <span className="font-serif-editorial text-3xl text-[#D6AD62]">
                         {feature.number}
                       </span>
-                      <Icon className="h-5 w-5 text-[#E8CC91]" strokeWidth={1.5} />
+                      <Icon className="h-5 w-5 text-[#761B2D]" strokeWidth={1.5} />
                     </div>
-                    <h3 className="mt-6 font-display text-xl font-medium text-[#FFF9F0]">
+                    <h3 className="mt-6 font-display text-xl font-medium text-[#541322]">
                       {feature.title}
                     </h3>
-                    <p className="mt-3 text-sm leading-relaxed text-[#FFF9F0]/75">
+                    <p className="mt-3 text-sm leading-relaxed text-[#6A5158]">
                       {feature.description}
                     </p>
                   </div>
@@ -437,7 +457,7 @@ export function HomePage() {
             {OCCASIONS.map((occasion, idx) => (
               <Reveal key={occasion.id} delay={idx * 0.06}>
                 <Link
-                  to={`/collection?search=${encodeURIComponent(occasion.title.split(' ')[0])}`}
+                  to={occasion.link}
                   className="group relative block aspect-[4/5] overflow-hidden bg-[#F4EBDD]"
                 >
                   <img
@@ -567,7 +587,7 @@ export function HomePage() {
             </p>
             <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
               <a
-                href={whatsappUrl}
+                href={customWhatsAppUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2.5 bg-[#D6AD62] px-9 py-4 text-xs font-semibold tracking-[0.2em] text-[#541322] uppercase transition-all duration-300 hover:bg-[#E8CC91] hover:shadow-[0_14px_34px_rgba(214,173,98,0.28)]"
@@ -580,7 +600,6 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Modals */}
       <ProductModal
         product={selectedProduct}
         onClose={() => setSelectedProduct(null)}

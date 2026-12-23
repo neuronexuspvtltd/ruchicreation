@@ -1,12 +1,42 @@
+export type PricingType = 'fixed' | 'starting_from' | 'enquiry' | 'custom';
+
+export interface Collection {
+  id: string;
+  name: string;
+  slug: string;
+  description: string;
+  coverImage: string;
+  displayOrder: number;
+  isActive: boolean;
+}
+
+export interface Category {
+  id: string;
+  collectionId: string;
+  name: string;
+  slug: string;
+  description: string;
+  /** Maintained alongside coverImage for backward compatibility with existing data */
+  imageUrl: string;
+  coverImage?: string;
+  displayOrder: number;
+  isActive?: boolean;
+  featured?: boolean;
+}
+
 export interface Product {
   id: string;
   name: string;
   slug: string;
+  collectionId: string;
   categoryId: string;
   categoryName: string;
   description: string;
   shortDescription?: string;
+  pricingType?: PricingType;
   price?: number | null;
+  startingPrice?: number | null;
+  isCustomizable?: boolean;
   images: string[];
   primaryImage: string;
   available: boolean;
@@ -18,14 +48,24 @@ export interface Product {
   updatedAt?: string;
 }
 
-export interface Category {
-  id: string;
-  name: string;
-  slug: string;
+export interface CustomGiftSettings {
+  isEnabled: boolean;
+  heading: string;
   description: string;
-  imageUrl: string;
-  displayOrder: number;
-  featured?: boolean;
+  showcaseImages: string[];
+  giftTypes: string[];
+  whatsappMessage: string;
+}
+
+export interface CustomEnquiry {
+  id: string;
+  customerName: string;
+  occasion: string;
+  giftType: string;
+  budgetRange: string;
+  description: string;
+  referenceImageUrl?: string;
+  createdAt: string;
 }
 
 export interface SiteSettings {

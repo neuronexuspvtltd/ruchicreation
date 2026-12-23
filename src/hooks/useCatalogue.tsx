@@ -1,17 +1,21 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
-import { DEFAULT_CATEGORIES, DEMO_PRODUCTS } from '@/config/demoData';
-import { DEFAULT_SITE_SETTINGS } from '@/config/siteConfig';
+import { DEFAULT_CATEGORIES, DEFAULT_COLLECTIONS, DEMO_PRODUCTS } from '@/config/demoData';
+import { DEFAULT_CUSTOM_GIFT_SETTINGS, DEFAULT_SITE_SETTINGS } from '@/config/siteConfig';
 import {
   fetchCategories,
+  fetchCollections,
+  fetchCustomGiftSettings,
   fetchProducts,
   fetchSiteSettings,
 } from '@/services/catalogueService';
-import { Category, Product, SiteSettings } from '@/types';
+import { Category, Collection, CustomGiftSettings, Product, SiteSettings } from '@/types';
 
 interface CatalogueContextValue {
-  products: Product[];
+  collections: Collection[];
   categories: Category[];
+  products: Product[];
   settings: SiteSettings;
+  customGiftSettings: CustomGiftSettings;
   loading: boolean;
   error: string | null;
   refresh: () => Promise<void>;
@@ -20,9 +24,13 @@ interface CatalogueContextValue {
 const CatalogueContext = createContext<CatalogueContextValue | null>(null);
 
 export function CatalogueProvider({ children }: { children: React.ReactNode }) {
-  const [products, setProducts] = useState<Product[]>(DEMO_PRODUCTS);
+  const [collections, setCollections] = useState<Collection[]>(DEFAULT_COLLECTIONS);
   const [categories, setCategories] = useState<Category[]>(DEFAULT_CATEGORIES);
+  const [products, setProducts] = useState<Product[]>(DEMO_PRODUCTS);
   const [settings, setSettings] = useState<SiteSettings>(DEFAULT_SITE_SETTINGS);
+  const [customGiftSettings, setCustomGiftSettings] = useState<CustomGiftSettings>(
+    DEFAULT_CUSTOM_GIFT_SETTINGS
+  );
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -30,14 +38,18 @@ export function CatalogueProvider({ children }: { children: React.ReactNode }) {
     setLoading(true);
     setError(null);
     try {
-      const [prods, cats, sets] = await Promise.all([
-        fetchProducts(),
+      const [cols, cats, sets, customSets] = await Promise.all([
+        fetchCollections(),
         fetchCategories(),
         fetchSiteSettings(),
+        fetchCustomGiftSettings(),
       ]);
-      setProducts(prods);
+      const prods = await fetchProducts(cats);
+      setCollections(cols);
       setCategories(cats);
+      setProducts(prods);
       setSettings(sets);
+      setCustomGiftSettings(customSets);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Unable to load catalogue.');
     } finally {
@@ -50,7 +62,18 @@ export function CatalogueProvider({ children }: { children: React.ReactNode }) {
   }, [refresh]);
 
   return (
-    <CatalogueContext.Provider value={{ products, categories, settings, loading, error, refresh }}>
+    <CatalogueContext.Provider
+      value={{
+        collections,
+        categories,
+        products,
+        settings,
+        customGiftSettings,
+        loading,
+        error,
+        refresh,
+      }}
+    >
       {children}
     </CatalogueContext.Provider>
   );

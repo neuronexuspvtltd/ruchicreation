@@ -11,6 +11,12 @@ import { LogoSplashIntro } from '@/components/LogoSplashIntro';
 const CataloguePage = lazy(() =>
   import('@/pages/CataloguePage').then((m) => ({ default: m.CataloguePage }))
 );
+const CollectionPage = lazy(() =>
+  import('@/pages/CollectionPage').then((m) => ({ default: m.CollectionPage }))
+);
+const CustomGiftsPage = lazy(() =>
+  import('@/pages/CustomGiftsPage').then((m) => ({ default: m.CustomGiftsPage }))
+);
 const ProductDetailPage = lazy(() =>
   import('@/pages/ProductDetailPage').then((m) => ({ default: m.ProductDetailPage }))
 );
@@ -33,6 +39,9 @@ const AdminProductsPage = lazy(() =>
 );
 const AdminCategoriesPage = lazy(() =>
   import('@/admin/AdminCategoriesPage').then((m) => ({ default: m.AdminCategoriesPage }))
+);
+const AdminCustomGiftsPage = lazy(() =>
+  import('@/admin/AdminCustomGiftsPage').then((m) => ({ default: m.AdminCustomGiftsPage }))
 );
 const AdminSettingsPage = lazy(() =>
   import('@/admin/AdminSettingsPage').then((m) => ({ default: m.AdminSettingsPage }))
@@ -60,6 +69,8 @@ export function App() {
                   <Route path="/" element={<HomePage />} />
                   <Route path="/collection" element={<CataloguePage />} />
                   <Route path="/collection/:slug" element={<ProductDetailPage />} />
+                  <Route path="/collections/:collectionSlug" element={<CollectionPage />} />
+                  <Route path="/custom-gifts" element={<CustomGiftsPage />} />
                   <Route path="/about" element={<AboutPage />} />
                   <Route path="/contact" element={<ContactPage />} />
                 </Route>
@@ -70,6 +81,7 @@ export function App() {
                   <Route index element={<AdminOverviewPage />} />
                   <Route path="products" element={<AdminProductsPage />} />
                   <Route path="categories" element={<AdminCategoriesPage />} />
+                  <Route path="custom-gifts" element={<AdminCustomGiftsPage />} />
                   <Route path="settings" element={<AdminSettingsPage />} />
                 </Route>
 

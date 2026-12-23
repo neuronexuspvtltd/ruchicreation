@@ -1,24 +1,21 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Menu, MessageCircle, Sparkles, X } from 'lucide-react';
+import { ChevronDown, Menu, MessageCircle, Sparkles, X } from 'lucide-react';
 import { BRAND_LOGO_PATH } from '@/config/siteConfig';
 import { useCatalogue } from '@/hooks/useCatalogue';
 import { buildWhatsAppUrl } from '@/utils/whatsapp';
 import { cn } from '@/utils/cn';
 
-const NAV_ITEMS = [
-  { label: 'Home', to: '/' },
-  { label: 'Our Collection', to: '/collection' },
-  { label: 'About Us', to: '/about' },
-  { label: 'Contact', to: '/contact' },
-];
-
 export function Navbar() {
-  const { settings } = useCatalogue();
+  const { collections, settings, customGiftSettings } = useCatalogue();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [collectionsOpen, setCollectionsOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
   const location = useLocation();
+
+  const activeCollections = collections.filter((c) => c.isActive !== false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -28,20 +25,30 @@ export function Navbar() {
 
   useEffect(() => {
     setMobileOpen(false);
+    setCollectionsOpen(false);
   }, [location.pathname, location.search]);
 
   useEffect(() => {
-    if (mobileOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
+    const handleClickOutside = (e: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+        setCollectionsOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
+
+  useEffect(() => {
+    if (mobileOpen) document.body.style.overflow = 'hidden';
+    else document.body.style.overflow = '';
     return () => {
       document.body.style.overflow = '';
     };
   }, [mobileOpen]);
 
   const whatsappUrl = buildWhatsAppUrl({ whatsappNumber: settings.whatsappNumber });
+  const isCollectionRoute =
+    location.pathname.startsWith('/collection') || location.pathname.startsWith('/collections');
 
   return (
     <header className="sticky top-0 z-50 w-full">
@@ -68,10 +75,7 @@ export function Navbar() {
       >
         <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           {/* Brand Logo */}
-          <Link
-            to="/"
-            className="group flex shrink-0 items-center gap-3 focus-visible:outline-[#D6AD62]"
-          >
+          <Link to="/" className="group flex shrink-0 items-center gap-3">
             <img
               src={BRAND_LOGO_PATH}
               alt="Ruchi Creation — Gifting Moments"
@@ -88,12 +92,106 @@ export function Navbar() {
           </Link>
 
           {/* Desktop Navigation Links */}
-          <div className="hidden items-center gap-8 md:flex">
-            {NAV_ITEMS.map((item) => (
+          <div className="hidden items-center gap-7 md:flex">
+            <NavLink
+              to="/"
+              end
+              className={({ isActive }) =>
+                cn(
+                  'group relative py-1 text-[13px] font-medium tracking-[0.12em] uppercase transition-colors',
+                  isActive ? 'text-[#761B2D]' : 'text-[#352329]/80 hover:text-[#761B2D]'
+                )
+              }
+            >
+              {({ isActive }) => (
+                <>
+                  <span>Home</span>
+                  <span
+                    className={cn(
+                      'absolute -bottom-0.5 left-0 h-[1.5px] bg-[#D6AD62] transition-all duration-300',
+                      isActive ? 'w-full' : 'w-0 group-hover:w-full'
+                    )}
+                  />
+                </>
+              )}
+            </NavLink>
+
+            {/* Collections Dropdown */}
+            <div
+              ref={dropdownRef}
+              className="relative"
+              onMouseEnter={() => setCollectionsOpen(true)}
+              onMouseLeave={() => setCollectionsOpen(false)}
+            >
+              <button
+                type="button"
+                onClick={() => setCollectionsOpen((prev) => !prev)}
+                aria-expanded={collectionsOpen}
+                aria-haspopup="true"
+                className={cn(
+                  'group relative inline-flex items-center gap-1 py-1 text-[13px] font-medium tracking-[0.12em] uppercase transition-colors',
+                  isCollectionRoute ? 'text-[#761B2D]' : 'text-[#352329]/80 hover:text-[#761B2D]'
+                )}
+              >
+                <span>Collections</span>
+                <ChevronDown
+                  className={cn(
+                    'h-3.5 w-3.5 transition-transform duration-200',
+                    collectionsOpen && 'rotate-180'
+                  )}
+                />
+                <span
+                  className={cn(
+                    'absolute -bottom-0.5 left-0 h-[1.5px] bg-[#D6AD62] transition-all duration-300',
+                    isCollectionRoute ? 'w-full' : 'w-0 group-hover:w-full'
+                  )}
+                />
+              </button>
+
+              <AnimatePresence>
+                {collectionsOpen && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: 6 }}
+                    transition={{ duration: 0.2 }}
+                    className="absolute top-full left-0 z-50 mt-2 w-72 border border-[#D6AD62]/40 bg-[#FFF9F0] p-2 shadow-[0_18px_45px_rgba(84,19,34,0.12)]"
+                  >
+                    <Link
+                      to="/collection"
+                      className="block border-b border-[#D6AD62]/20 px-4 py-3 text-xs font-semibold tracking-[0.16em] text-[#761B2D] uppercase transition-colors hover:bg-[#F4EBDD]"
+                    >
+                      All Collections & Gifts
+                    </Link>
+                    <div className="py-1">
+                      {activeCollections.map((col) => (
+                        <Link
+                          key={col.id}
+                          to={`/collections/${col.slug}`}
+                          className="group flex items-center gap-3 px-4 py-2.5 transition-colors hover:bg-[#F4EBDD]"
+                        >
+                          <img
+                            src={col.coverImage}
+                            alt=""
+                            className="h-10 w-10 shrink-0 object-cover border border-[#D6AD62]/30"
+                          />
+                          <div className="min-w-0">
+                            <p className="truncate font-display text-sm font-medium text-[#541322] group-hover:text-[#761B2D]">
+                              {col.name}
+                            </p>
+                            <p className="truncate text-[11px] text-[#6A5158]">Explore collection</p>
+                          </div>
+                        </Link>
+                      ))}
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+
+            {customGiftSettings.isEnabled && (
               <NavLink
-                key={item.to}
-                to={item.to}
-                end={item.to === '/'}
+                to="/custom-gifts"
                 className={({ isActive }) =>
                   cn(
                     'group relative py-1 text-[13px] font-medium tracking-[0.12em] uppercase transition-colors',
@@ -103,7 +201,7 @@ export function Navbar() {
               >
                 {({ isActive }) => (
                   <>
-                    <span>{item.label}</span>
+                    <span>Custom Gifts</span>
                     <span
                       className={cn(
                         'absolute -bottom-0.5 left-0 h-[1.5px] bg-[#D6AD62] transition-all duration-300',
@@ -113,7 +211,51 @@ export function Navbar() {
                   </>
                 )}
               </NavLink>
-            ))}
+            )}
+
+            <NavLink
+              to="/about"
+              className={({ isActive }) =>
+                cn(
+                  'group relative py-1 text-[13px] font-medium tracking-[0.12em] uppercase transition-colors',
+                  isActive ? 'text-[#761B2D]' : 'text-[#352329]/80 hover:text-[#761B2D]'
+                )
+              }
+            >
+              {({ isActive }) => (
+                <>
+                  <span>About</span>
+                  <span
+                    className={cn(
+                      'absolute -bottom-0.5 left-0 h-[1.5px] bg-[#D6AD62] transition-all duration-300',
+                      isActive ? 'w-full' : 'w-0 group-hover:w-full'
+                    )}
+                  />
+                </>
+              )}
+            </NavLink>
+
+            <NavLink
+              to="/contact"
+              className={({ isActive }) =>
+                cn(
+                  'group relative py-1 text-[13px] font-medium tracking-[0.12em] uppercase transition-colors',
+                  isActive ? 'text-[#761B2D]' : 'text-[#352329]/80 hover:text-[#761B2D]'
+                )
+              }
+            >
+              {({ isActive }) => (
+                <>
+                  <span>Contact</span>
+                  <span
+                    className={cn(
+                      'absolute -bottom-0.5 left-0 h-[1.5px] bg-[#D6AD62] transition-all duration-300',
+                      isActive ? 'w-full' : 'w-0 group-hover:w-full'
+                    )}
+                  />
+                </>
+              )}
+            </NavLink>
           </div>
 
           {/* Desktop CTA */}
@@ -160,7 +302,7 @@ export function Navbar() {
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-              className="fixed top-0 right-0 bottom-0 z-[60] flex w-[84vw] max-w-sm flex-col bg-[#FFF9F0] px-6 py-6 shadow-2xl md:hidden"
+              className="fixed top-0 right-0 bottom-0 z-[60] flex w-[84vw] max-w-sm flex-col overflow-y-auto bg-[#FFF9F0] px-6 py-6 shadow-2xl md:hidden"
             >
               <div className="flex items-center justify-between border-b border-[#D6AD62]/30 pb-5">
                 <div className="flex items-center gap-3">
@@ -188,28 +330,51 @@ export function Navbar() {
                 </button>
               </div>
 
-              <div className="mt-8 flex flex-col gap-1">
-                {NAV_ITEMS.map((item, idx) => (
-                  <motion.div
-                    key={item.to}
-                    initial={{ opacity: 0, x: 18 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.08 + idx * 0.05 }}
-                  >
-                    <NavLink
-                      to={item.to}
-                      end={item.to === '/'}
-                      className={({ isActive }) =>
-                        cn(
-                          'block border-b border-[#F4EBDD] py-4 font-display text-2xl transition-colors',
-                          isActive ? 'text-[#761B2D]' : 'text-[#352329]'
-                        )
-                      }
+              <div className="mt-6 flex flex-col gap-1">
+                <NavLink
+                  to="/"
+                  end
+                  className="border-b border-[#F4EBDD] py-3.5 font-display text-xl text-[#352329]"
+                >
+                  Home
+                </NavLink>
+                <NavLink
+                  to="/collection"
+                  className="border-b border-[#F4EBDD] py-3.5 font-display text-xl text-[#761B2D]"
+                >
+                  All Collections
+                </NavLink>
+                <div className="border-b border-[#F4EBDD] py-2 pl-4 space-y-1.5">
+                  {activeCollections.map((col) => (
+                    <Link
+                      key={col.id}
+                      to={`/collections/${col.slug}`}
+                      className="block py-1 text-sm text-[#6A5158] hover:text-[#761B2D]"
                     >
-                      {item.label}
-                    </NavLink>
-                  </motion.div>
-                ))}
+                      {col.name}
+                    </Link>
+                  ))}
+                </div>
+                {customGiftSettings.isEnabled && (
+                  <NavLink
+                    to="/custom-gifts"
+                    className="border-b border-[#F4EBDD] py-3.5 font-display text-xl text-[#352329]"
+                  >
+                    Custom Gifts
+                  </NavLink>
+                )}
+                <NavLink
+                  to="/about"
+                  className="border-b border-[#F4EBDD] py-3.5 font-display text-xl text-[#352329]"
+                >
+                  About Us
+                </NavLink>
+                <NavLink
+                  to="/contact"
+                  className="border-b border-[#F4EBDD] py-3.5 font-display text-xl text-[#352329]"
+                >
+                  Contact
+                </NavLink>
               </div>
 
               <div className="mt-auto space-y-3 pt-8">

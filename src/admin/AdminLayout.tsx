@@ -8,6 +8,7 @@ import {
   Menu,
   Package,
   Settings,
+  Sparkles,
   X,
 } from 'lucide-react';
 import { BRAND_LOGO_PATH } from '@/config/siteConfig';
@@ -18,7 +19,8 @@ import { cn } from '@/utils/cn';
 const ADMIN_NAV = [
   { label: 'Overview', to: '/admin', icon: LayoutDashboard, end: true },
   { label: 'Products', to: '/admin/products', icon: Package },
-  { label: 'Categories', to: '/admin/categories', icon: FolderTree },
+  { label: 'Collections & Categories', to: '/admin/categories', icon: FolderTree },
+  { label: 'Custom Gifts', to: '/admin/custom-gifts', icon: Sparkles },
   { label: 'Settings', to: '/admin/settings', icon: Settings },
 ];
 
@@ -120,10 +122,8 @@ export function AdminLayout() {
 
   return (
     <div className="flex min-h-screen bg-[#FAF6F0] text-[#352329]">
-      {/* Desktop Sidebar */}
       <aside className="hidden w-64 shrink-0 lg:block">{sidebarContent}</aside>
 
-      {/* Mobile Sidebar */}
       {sidebarOpen && (
         <div className="fixed inset-0 z-50 flex lg:hidden">
           <div
@@ -135,7 +135,6 @@ export function AdminLayout() {
         </div>
       )}
 
-      {/* Main Content */}
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-[#D6AD62]/25 bg-white px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-3">

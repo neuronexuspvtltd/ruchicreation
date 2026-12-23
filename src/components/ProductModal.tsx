@@ -3,7 +3,7 @@ import { ChevronLeft, ChevronRight, MessageCircle, Sparkles, X } from 'lucide-re
 import { Link } from 'react-router-dom';
 import { Product } from '@/types';
 import { useCatalogue } from '@/hooks/useCatalogue';
-import { buildWhatsAppUrl, formatPrice } from '@/utils/whatsapp';
+import { buildWhatsAppUrl, getPriceDisplay } from '@/utils/whatsapp';
 import { optimizeImageUrl } from '@/utils/image';
 import { cn } from '@/utils/cn';
 
@@ -42,7 +42,11 @@ export function ProductModal({ product, onClose, onSelectProduct }: ProductModal
 
   const gallery = product.images?.length ? product.images : [product.primaryImage];
   const currentImg = gallery[activeIndex] || gallery[0];
-  const formattedPrice = formatPrice(product.price);
+  const priceDisplay = getPriceDisplay({
+    pricingType: product.pricingType,
+    price: product.price,
+    startingPrice: product.startingPrice,
+  });
   const productUrl =
     typeof window !== 'undefined'
       ? `${window.location.origin}/collection/${product.slug}`
@@ -56,7 +60,11 @@ export function ProductModal({ product, onClose, onSelectProduct }: ProductModal
   });
 
   const related = products
-    .filter((p) => p.id !== product.id && p.categoryId === product.categoryId)
+    .filter(
+      (p) =>
+        p.id !== product.id &&
+        (p.categoryId === product.categoryId || p.collectionId === product.collectionId)
+    )
     .slice(0, 3);
 
   const handleBackdropClick = (e: React.MouseEvent<HTMLDialogElement>) => {
@@ -72,7 +80,6 @@ export function ProductModal({ product, onClose, onSelectProduct }: ProductModal
       className="m-auto max-h-[92vh] w-[94vw] max-w-5xl overflow-hidden border border-[#D6AD62]/40 bg-[#FFF9F0] p-0 text-[#352329] shadow-2xl"
     >
       <div className="relative max-h-[92vh] overflow-y-auto">
-        {/* Close Button */}
         <button
           type="button"
           onClick={onClose}
@@ -83,7 +90,7 @@ export function ProductModal({ product, onClose, onSelectProduct }: ProductModal
         </button>
 
         <div className="grid grid-cols-1 lg:grid-cols-12">
-          {/* Image Gallery Column */}
+          {/* Image Gallery */}
           <div className="bg-[#F4EBDD] lg:col-span-6">
             <div className="relative aspect-[4/5] w-full overflow-hidden">
               <img
@@ -141,7 +148,7 @@ export function ProductModal({ product, onClose, onSelectProduct }: ProductModal
             )}
           </div>
 
-          {/* Product Details Column */}
+          {/* Product Details */}
           <div className="flex flex-col p-6 sm:p-8 lg:col-span-6 lg:p-10">
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-[11px] font-medium tracking-[0.22em] text-[#761B2D] uppercase">
@@ -161,16 +168,24 @@ export function ProductModal({ product, onClose, onSelectProduct }: ProductModal
               {product.name}
             </h2>
 
-            {formattedPrice && (
-              <p className="mt-4 font-serif-editorial text-2xl font-medium text-[#761B2D]">
-                <span className="mr-2 font-sans text-xs tracking-[0.14em] text-[#6A5158] uppercase">
-                  Starting from
+            <p className="mt-4 font-serif-editorial text-2xl font-medium text-[#761B2D]">
+              {priceDisplay.isNumeric ? (
+                <>
+                  {priceDisplay.prefix && (
+                    <span className="mr-2 font-sans text-xs tracking-[0.14em] text-[#6A5158] uppercase">
+                      {priceDisplay.prefix}
+                    </span>
+                  )}
+                  {priceDisplay.value}
+                </>
+              ) : (
+                <span className="font-sans text-xs font-medium tracking-[0.18em] text-[#761B2D] uppercase">
+                  {priceDisplay.label}
                 </span>
-                {formattedPrice}
-              </p>
-            )}
+              )}
+            </p>
 
-            <div className="my-5 flex items-center gap-3">
+            <div className="my-5 flex flex-wrap items-center gap-2">
               <span
                 className={cn(
                   'inline-flex items-center gap-1.5 px-3 py-1 text-xs font-medium tracking-[0.12em] uppercase',
@@ -185,8 +200,14 @@ export function ProductModal({ product, onClose, onSelectProduct }: ProductModal
                     product.available ? 'bg-[#761B2D]' : 'bg-[#6A5158]'
                   )}
                 />
-                {product.available ? 'Available for Custom Orders' : 'Currently Unavailable'}
+                {product.available ? 'Available for Orders' : 'Currently Unavailable'}
               </span>
+              {product.isCustomizable && (
+                <span className="inline-flex items-center gap-1 border border-[#D6AD62]/50 bg-white px-3 py-1 text-xs font-medium tracking-[0.1em] text-[#541322] uppercase">
+                  <Sparkles className="h-3 w-3 text-[#D6AD62]" />
+                  Customizable
+                </span>
+              )}
             </div>
 
             <div className="gold-rule my-2" />
@@ -238,33 +259,36 @@ export function ProductModal({ product, onClose, onSelectProduct }: ProductModal
         {related.length > 0 && (
           <div className="border-t border-[#D6AD62]/25 bg-white p-6 sm:p-8">
             <h3 className="font-display text-xl font-medium text-[#541322]">
-              More from {product.categoryName}
+              You May Also Adore
             </h3>
             <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
-              {related.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => onSelectProduct(item)}
-                  className="group flex items-center gap-3 border border-[#F4EBDD] p-2 text-left transition-colors hover:border-[#D6AD62]/60"
-                >
-                  <img
-                    src={optimizeImageUrl(item.primaryImage, 160)}
-                    alt={item.name}
-                    className="h-16 w-16 shrink-0 object-cover"
-                  />
-                  <div className="min-w-0">
-                    <p className="truncate font-display text-sm font-medium text-[#352329] group-hover:text-[#761B2D]">
-                      {item.name}
-                    </p>
-                    {formatPrice(item.price) && (
-                      <p className="mt-0.5 text-xs text-[#6A5158]">
-                        From {formatPrice(item.price)}
+              {related.map((item) => {
+                const relPrice = getPriceDisplay({
+                  pricingType: item.pricingType,
+                  price: item.price,
+                  startingPrice: item.startingPrice,
+                });
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => onSelectProduct(item)}
+                    className="group flex items-center gap-3 border border-[#F4EBDD] p-2 text-left transition-colors hover:border-[#D6AD62]/60"
+                  >
+                    <img
+                      src={optimizeImageUrl(item.primaryImage, 160)}
+                      alt={item.name}
+                      className="h-16 w-16 shrink-0 object-cover"
+                    />
+                    <div className="min-w-0">
+                      <p className="truncate font-display text-sm font-medium text-[#352329] group-hover:text-[#761B2D]">
+                        {item.name}
                       </p>
-                    )}
-                  </div>
-                </button>
-              ))}
+                      <p className="mt-0.5 text-xs text-[#6A5158]">{relPrice.label}</p>
+                    </div>
+                  </button>
+                );
+              })}
             </div>
           </div>
         )}
