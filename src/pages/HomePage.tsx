@@ -15,6 +15,7 @@ import { Reveal } from '@/components/Reveal';
 import { SparkleField } from '@/components/SparkleField';
 import { ProductCard } from '@/components/ProductCard';
 import { MobileProductSlider } from '@/components/MobileProductSlider';
+import { MobileGalleryFanDeck } from '@/components/MobileGalleryFanDeck';
 import { ProductModal } from '@/components/ProductModal';
 import { LightboxModal } from '@/components/LightboxModal';
 import { DEMO_TESTIMONIALS } from '@/config/demoData';
@@ -476,7 +477,14 @@ export function HomePage() {
             </p>
           </Reveal>
 
-          <div className="mt-14 columns-1 gap-5 space-y-5 sm:columns-2 lg:columns-4">
+          {/* Mobile-only Idea 4: Interactive Keepsake Fan Deck */}
+          <MobileGalleryFanDeck
+            items={GALLERY_ITEMS}
+            onOpenLightbox={setLightboxIndex}
+          />
+
+          {/* Tablet & Desktop masonry gallery (unchanged) */}
+          <div className="mt-14 hidden columns-1 gap-5 space-y-5 sm:block sm:columns-2 lg:columns-4">
             {GALLERY_ITEMS.map((item, idx) => (
               <Reveal key={item.src + idx} delay={idx * 0.04} className="break-inside-avoid">
                 <button
