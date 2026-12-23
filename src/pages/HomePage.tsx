@@ -378,7 +378,7 @@ export function HomePage() {
       ================================================================ */}
       <section className="bg-[#FFF9F0] py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
+          <div className="flex flex-col items-center justify-between gap-6 text-center sm:flex-row sm:items-end sm:text-left">
             <Reveal>
               <p className="text-xs font-medium tracking-[0.26em] text-[#761B2D] uppercase">
                 Signature Showcase
