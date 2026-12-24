@@ -13,6 +13,7 @@ import { SparkleField } from '@/components/SparkleField';
 import { ProductCard } from '@/components/ProductCard';
 import { MobileProductSlider } from '@/components/MobileProductSlider';
 import { MobileGalleryFanDeck } from '@/components/MobileGalleryFanDeck';
+import { MobileTestimonialSlider } from '@/components/MobileTestimonialSlider';
 import { ProductModal } from '@/components/ProductModal';
 import { LightboxModal } from '@/components/LightboxModal';
 import { DEMO_TESTIMONIALS } from '@/config/demoData';
@@ -563,7 +564,11 @@ export function HomePage() {
               </p>
             </Reveal>
 
-            <div className="mt-14 grid grid-cols-1 gap-8 md:grid-cols-3">
+            {/* Mobile-only automatic testimonials slideshow */}
+            <MobileTestimonialSlider testimonials={DEMO_TESTIMONIALS} />
+
+            {/* Desktop 3-column grid (unchanged) */}
+            <div className="mt-14 hidden grid-cols-1 gap-8 md:grid md:grid-cols-3">
               {DEMO_TESTIMONIALS.map((t, idx) => (
                 <Reveal key={t.id} delay={idx * 0.08}>
                   <figure className="flex h-full flex-col border border-[#D6AD62]/30 bg-[#FFF9F0] p-8">
