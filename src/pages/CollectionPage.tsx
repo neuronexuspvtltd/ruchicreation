@@ -2,15 +2,18 @@ import { useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, MessageCircle, Search, Sparkles, X } from 'lucide-react';
 import { Reveal } from '@/components/Reveal';
+import { SubCategoryVariantsModal } from '@/components/SubCategoryVariantsModal';
+import { ProductModal } from '@/components/ProductModal';
 import { useCatalogue } from '@/hooks/useCatalogue';
+import { Category, Product } from '@/types';
 import { buildWhatsAppUrl } from '@/utils/whatsapp';
 import { optimizeImageUrl } from '@/utils/image';
 
 /**
  * Displays a main Category (e.g. "Bouquets") and renders visual cards for every
- * sub-category / type inside it (e.g. "Chocolate Bouquets", "Snacks Bouquets", etc.).
- * Clicking a card navigates directly to `/category/:categorySlug/:subCategorySlug`
- * showing all variants/products of that type.
+ * sub-category / type inside it (e.g. "Special Bouquets", "Chocolate Bouquets", etc.).
+ * Clicking any card opens a popup modal right on top of the page displaying all
+ * variants/products of that type (no page reload / navigation jump).
  */
 export function CollectionPage() {
   const { categorySlug, collectionSlug } = useParams<{
@@ -21,6 +24,8 @@ export function CollectionPage() {
 
   const { collections, categories, products, settings, customGiftSettings } = useCatalogue();
   const [searchQuery, setSearchQuery] = useState('');
+  const [activeSubCategory, setActiveSubCategory] = useState<Category | null>(null);
+  const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
 
   const currentCategory = useMemo(
     () =>
@@ -138,7 +143,7 @@ export function CollectionPage() {
               {totalTypes} Types of {currentCategory.name}
             </h2>
             <p className="mt-1.5 text-sm text-[#6A5158]">
-              Select any card below to view all available variants and designs.
+              Tap any card below to view all available variants in a quick popup.
             </p>
           </div>
 
@@ -165,7 +170,7 @@ export function CollectionPage() {
           </div>
         </div>
 
-        {/* Sub-category / Type Visual Cards Grid */}
+        {/* Sub-category / Type Visual Cards Grid — opens popup modal */}
         {subCategories.length === 0 ? (
           <div className="my-14 border border-[#D6AD62]/35 bg-white px-6 py-16 text-center">
             <h3 className="font-display text-2xl text-[#541322]">No matching types found</h3>
@@ -184,18 +189,17 @@ export function CollectionPage() {
           <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
             {subCategories.map((sub, idx) => {
               const variantCount = products.filter(
-                (p) =>
-                  p.categoryId === sub.id ||
-                  p.categoryId === sub.slug
+                (p) => p.categoryId === sub.id || p.categoryId === sub.slug
               ).length;
 
               return (
                 <Reveal key={sub.id} delay={Math.min(idx * 0.04, 0.25)}>
-                  <Link
-                    to={`/category/${currentCategory.slug}/${sub.slug}`}
-                    className="group flex h-full flex-col border border-[#D6AD62]/30 bg-white transition-all duration-500 hover:border-[#D6AD62] hover:shadow-[0_18px_42px_rgba(84,19,34,0.08)]"
+                  <button
+                    type="button"
+                    onClick={() => setActiveSubCategory(sub)}
+                    className="group flex h-full w-full cursor-pointer flex-col border border-[#D6AD62]/30 bg-white text-left transition-all duration-500 hover:border-[#D6AD62] hover:shadow-[0_18px_42px_rgba(84,19,34,0.08)]"
                   >
-                    <div className="relative aspect-[4/3] overflow-hidden bg-[#F4EBDD]">
+                    <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F4EBDD]">
                       <img
                         src={optimizeImageUrl(sub.coverImage || sub.imageUrl, 720)}
                         alt={sub.name}
@@ -221,13 +225,28 @@ export function CollectionPage() {
                         <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
                       </span>
                     </div>
-                  </Link>
+                  </button>
                 </Reveal>
               );
             })}
           </div>
         )}
       </div>
+
+      {/* Sub-category Variants Popup Modal */}
+      <SubCategoryVariantsModal
+        subCategory={activeSubCategory}
+        parentCategory={currentCategory}
+        onClose={() => setActiveSubCategory(null)}
+        onSelectVariant={setSelectedProduct}
+      />
+
+      {/* Individual Variant Detail Modal */}
+      <ProductModal
+        product={selectedProduct}
+        onClose={() => setSelectedProduct(null)}
+        onSelectProduct={setSelectedProduct}
+      />
     </div>
   );
 }
