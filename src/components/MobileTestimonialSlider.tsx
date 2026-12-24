@@ -1,145 +1,73 @@
-import { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Quote } from 'lucide-react';
 import { Testimonial } from '@/types';
-import { cn } from '@/utils/cn';
 
 interface MobileTestimonialSliderProps {
   testimonials: Testimonial[];
-  intervalMs?: number;
 }
 
 /**
- * Automatic mobile-only testimonials slideshow without arrows.
- * - Continuously auto-scrolls between reviews.
- * - Tapping the card pauses auto-scrolling so the visitor can read calmly.
- * - Swiping left/right (or tapping again) advances/resumes automatic scrolling.
+ * Seamless, continuously gliding mobile-only testimonials marquee.
+ * Cards are uniform height/width and never pause between slides.
+ * Hidden from `md:` upward so desktop keeps the 3-column grid untouched.
  */
-export function MobileTestimonialSlider({
-  testimonials,
-  intervalMs = 3600,
-}: MobileTestimonialSliderProps) {
-  const prefersReduced = useReducedMotion();
-  const [index, setIndex] = useState(0);
-  const [direction, setDirection] = useState<1 | -1>(1);
-  const [paused, setPaused] = useState(false);
+export function MobileTestimonialSlider({ testimonials }: MobileTestimonialSliderProps) {
+  if (testimonials.length === 0) return null;
 
-  const touchStartX = useRef<number | null>(null);
-  const didSwipe = useRef(false);
-
-  const count = testimonials.length;
-
-  useEffect(() => {
-    if (count <= 1 || paused || prefersReduced) return;
-    const timer = window.setInterval(() => {
-      setDirection(1);
-      setIndex((prev) => (prev + 1) % count);
-    }, intervalMs);
-    return () => window.clearInterval(timer);
-  }, [count, paused, prefersReduced, intervalMs]);
-
-  if (count === 0) return null;
-
-  const current = testimonials[index];
-
-  const handleTouchStart = (e: React.TouchEvent) => {
-    touchStartX.current = e.touches[0].clientX;
-    didSwipe.current = false;
-  };
-
-  const handleTouchEnd = (e: React.TouchEvent) => {
-    if (touchStartX.current === null) return;
-    const deltaX = e.changedTouches[0].clientX - touchStartX.current;
-    touchStartX.current = null;
-
-    if (Math.abs(deltaX) > 40) {
-      didSwipe.current = true;
-      if (deltaX < 0) {
-        setDirection(1);
-        setIndex((prev) => (prev + 1) % count);
-      } else {
-        setDirection(-1);
-        setIndex((prev) => (prev - 1 + count) % count);
-      }
-      // Swiping resumes continuous automatic scrolling
-      setPaused(false);
-    }
-  };
-
-  const handleCardClick = () => {
-    if (didSwipe.current) {
-      didSwipe.current = false;
-      return;
-    }
-    setPaused((prev) => !prev);
-  };
+  // Duplicate list so the horizontal loop wraps seamlessly with zero gap
+  const loopItems = [...testimonials, ...testimonials];
 
   return (
     <div
-      className="mt-12 md:hidden"
-      aria-roledescription="carousel"
-      aria-label="Customer testimonials slideshow"
+      className="relative -mx-4 mt-12 overflow-hidden sm:-mx-6 md:hidden"
+      aria-label="Customer testimonials"
     >
+      {/* Subtle edge fades for a luxury magazine marquee feel */}
       <div
-        className="relative overflow-hidden select-none"
-        onTouchStart={handleTouchStart}
-        onTouchEnd={handleTouchEnd}
-        onClick={handleCardClick}
-      >
-        <AnimatePresence mode="wait" initial={false} custom={direction}>
-          <motion.figure
-            key={current.id}
-            custom={direction}
-            initial={prefersReduced ? { opacity: 0 } : { opacity: 0, x: direction > 0 ? 44 : -44 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={prefersReduced ? { opacity: 0 } : { opacity: 0, x: direction > 0 ? -44 : 44 }}
-            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            className="flex h-[310px] cursor-pointer flex-col border border-[#D6AD62]/30 bg-[#FFF9F0] p-7"
+        aria-hidden="true"
+        className="pointer-events-none absolute top-0 bottom-0 left-0 z-10 w-6 bg-gradient-to-r from-white to-transparent"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-0 right-0 bottom-0 z-10 w-6 bg-gradient-to-l from-white to-transparent"
+      />
+
+      <div className="rc-testimonial-marquee flex w-max gap-4 px-4">
+        {loopItems.map((t, idx) => (
+          <figure
+            key={`${t.id}-${idx}`}
+            aria-hidden={idx >= testimonials.length}
+            className="flex h-[310px] w-[285px] shrink-0 flex-col border border-[#D6AD62]/30 bg-[#FFF9F0] p-7"
           >
-            <Quote className="h-7 w-7 text-[#D6AD62]" strokeWidth={1.3} />
-            <blockquote className="mt-5 flex-1 font-serif-editorial text-xl leading-relaxed italic text-[#352329]">
-              “{current.quote}”
+            <Quote className="h-7 w-7 shrink-0 text-[#D6AD62]" strokeWidth={1.3} />
+            <blockquote className="mt-5 flex-1 font-serif-editorial text-lg leading-relaxed italic text-[#352329]">
+              “{t.quote}”
             </blockquote>
-            <figcaption className="mt-6 flex items-end justify-between border-t border-[#D6AD62]/25 pt-4">
-              <div>
-                <p className="font-display text-base font-medium text-[#541322]">{current.name}</p>
-                <p className="mt-0.5 text-xs tracking-[0.14em] text-[#761B2D]/80 uppercase">
-                  {current.occasion}
-                </p>
-              </div>
-              {paused && (
-                <span className="text-[10px] tracking-[0.16em] text-[#6A5158]/70 uppercase">
-                  Paused
-                </span>
-              )}
+            <figcaption className="mt-5 border-t border-[#D6AD62]/25 pt-4">
+              <p className="font-display text-base font-medium text-[#541322]">{t.name}</p>
+              <p className="mt-0.5 text-xs tracking-[0.14em] text-[#761B2D]/80 uppercase">
+                {t.occasion}
+              </p>
             </figcaption>
-          </motion.figure>
-        </AnimatePresence>
+          </figure>
+        ))}
       </div>
 
-      {/* Dot Indicators only (no arrows) */}
-      {count > 1 && (
-        <div className="mt-5 flex items-center justify-center gap-2" role="tablist">
-          {testimonials.map((t, i) => (
-            <button
-              key={t.id}
-              type="button"
-              role="tab"
-              aria-selected={i === index}
-              aria-label={`View review by ${t.name}`}
-              onClick={() => {
-                setDirection(i >= index ? 1 : -1);
-                setIndex(i);
-                setPaused(false);
-              }}
-              className={cn(
-                'h-2 rounded-full transition-all duration-300',
-                i === index ? 'w-6 bg-[#761B2D]' : 'w-2 bg-[#D6AD62]/55'
-              )}
-            />
-          ))}
-        </div>
-      )}
+      <style>{`
+        @keyframes rc-testimonial-scroll {
+          0% { transform: translateX(0); }
+          100% { transform: translateX(-50%); }
+        }
+        .rc-testimonial-marquee {
+          animation: rc-testimonial-scroll 22s linear infinite;
+          will-change: transform;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .rc-testimonial-marquee {
+            animation: none;
+            overflow-x: auto;
+          }
+        }
+      `}</style>
     </div>
   );
 }
