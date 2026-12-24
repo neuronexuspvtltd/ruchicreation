@@ -48,7 +48,9 @@ export function Navbar() {
 
   const whatsappUrl = buildWhatsAppUrl({ whatsappNumber: settings.whatsappNumber });
   const isCollectionRoute =
-    location.pathname.startsWith('/collection') || location.pathname.startsWith('/collections');
+    location.pathname.startsWith('/collection') ||
+    location.pathname.startsWith('/collections') ||
+    location.pathname.startsWith('/category');
 
   return (
     <header className="sticky top-0 z-50 w-full">
@@ -133,7 +135,7 @@ export function Navbar() {
                   isCollectionRoute ? 'text-[#761B2D]' : 'text-[#352329]/80 hover:text-[#761B2D]'
                 )}
               >
-                <span>Collections</span>
+                <span>Categories</span>
                 <ChevronDown
                   className={cn(
                     'h-3.5 w-3.5 transition-transform duration-200',
@@ -161,13 +163,13 @@ export function Navbar() {
                       to="/collection"
                       className="block border-b border-[#D6AD62]/20 px-4 py-3 text-xs font-semibold tracking-[0.16em] text-[#761B2D] uppercase transition-colors hover:bg-[#F4EBDD]"
                     >
-                      All Collections & Gifts
+                      All Categories & Gifts
                     </Link>
                     <div className="py-1">
                       {activeCollections.map((col) => (
                         <Link
                           key={col.id}
-                          to={`/collections/${col.slug}`}
+                          to={`/category/${col.slug}`}
                           className="group flex items-center gap-3 px-4 py-2.5 transition-colors hover:bg-[#F4EBDD]"
                         >
                           <img
@@ -179,7 +181,7 @@ export function Navbar() {
                             <p className="truncate font-display text-sm font-medium text-[#541322] group-hover:text-[#761B2D]">
                               {col.name}
                             </p>
-                            <p className="truncate text-[11px] text-[#6A5158]">Explore collection</p>
+                            <p className="truncate text-[11px] text-[#6A5158]">Browse types</p>
                           </div>
                         </Link>
                       ))}
@@ -342,13 +344,13 @@ export function Navbar() {
                   to="/collection"
                   className="border-b border-[#F4EBDD] py-3.5 font-display text-xl text-[#761B2D]"
                 >
-                  All Collections
+                  All Categories
                 </NavLink>
                 <div className="border-b border-[#F4EBDD] py-2 pl-4 space-y-1.5">
                   {activeCollections.map((col) => (
                     <Link
                       key={col.id}
-                      to={`/collections/${col.slug}`}
+                      to={`/category/${col.slug}`}
                       className="block py-1 text-sm text-[#6A5158] hover:text-[#761B2D]"
                     >
                       {col.name}

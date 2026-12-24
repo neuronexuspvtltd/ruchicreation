@@ -11,7 +11,7 @@ import { cn } from '@/utils/cn';
 
 export function ProductDetailPage() {
   const { slug } = useParams<{ slug: string }>();
-  const { collections, products, settings } = useCatalogue();
+  const { collections, categories, products, settings } = useCatalogue();
   const [selectedImage, setSelectedImage] = useState(0);
   const [modalProduct, setModalProduct] = useState<Product | null>(null);
 
@@ -23,6 +23,16 @@ export function ProductDetailPage() {
   const parentCollection = useMemo(
     () => (product ? collections.find((c) => c.id === product.collectionId) || null : null),
     [collections, product]
+  );
+
+  const parentSubCategory = useMemo(
+    () =>
+      product
+        ? categories.find(
+            (cat) => cat.id === product.categoryId || cat.slug === product.categoryId
+          ) || null
+        : null,
+    [categories, product]
   );
 
   const related = useMemo(() => {
@@ -74,18 +84,29 @@ export function ProductDetailPage() {
     <div className="min-h-screen bg-[#FFF9F0] py-10 sm:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-wrap items-center gap-2 text-xs font-medium tracking-[0.16em] text-[#761B2D] uppercase">
-          <Link to="/collection" className="inline-flex items-center gap-1.5 hover:text-[#541322]">
+          <Link to="/" className="inline-flex items-center gap-1.5 hover:text-[#541322]">
             <ArrowLeft className="h-3.5 w-3.5" />
-            Collection
+            Home
           </Link>
           {parentCollection && (
             <>
               <span className="text-[#D6AD62]">/</span>
               <Link
-                to={`/collections/${parentCollection.slug}`}
+                to={`/category/${parentCollection.slug}`}
                 className="hover:text-[#541322]"
               >
                 {parentCollection.name}
+              </Link>
+            </>
+          )}
+          {parentCollection && parentSubCategory && (
+            <>
+              <span className="text-[#D6AD62]">/</span>
+              <Link
+                to={`/category/${parentCollection.slug}/${parentSubCategory.slug}`}
+                className="hover:text-[#541322]"
+              >
+                {parentSubCategory.name}
               </Link>
             </>
           )}
@@ -128,7 +149,11 @@ export function ProductDetailPage() {
           <div className="flex flex-col justify-center lg:col-span-6">
             <div className="flex flex-wrap items-center gap-2">
               <Link
-                to={`/collection?category=${encodeURIComponent(product.categoryId)}`}
+                to={
+                  parentCollection && parentSubCategory
+                    ? `/category/${parentCollection.slug}/${parentSubCategory.slug}`
+                    : `/collection?category=${encodeURIComponent(product.categoryId)}`
+                }
                 className="text-xs font-medium tracking-[0.22em] text-[#761B2D] uppercase hover:underline"
               >
                 {product.categoryName}

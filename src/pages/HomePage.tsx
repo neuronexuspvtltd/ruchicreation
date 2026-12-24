@@ -252,7 +252,7 @@ export function HomePage() {
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#D6AD62]" />
-                3 Collections · 33 Categories
+                3 Categories · 33 Types
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#D6AD62]" />
@@ -326,20 +326,20 @@ export function HomePage() {
       </section>
 
       {/* ================================================================
-          2. EXPLORE OUR 3 MAIN COLLECTIONS — Prominent Showcase
+          2. EXPLORE OUR 3 MAIN CATEGORIES — Prominent Showcase
       ================================================================ */}
       <section className="relative bg-white py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal className="mx-auto max-w-2xl text-center">
             <p className="text-xs font-medium tracking-[0.26em] text-[#761B2D] uppercase">
-              Signature Catalogue
+              Browse by Category
             </p>
             <h2 className="mt-3 font-display text-4xl font-medium text-[#541322] sm:text-5xl">
               Find the Perfect Gift
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-[#6A5158] sm:text-base">
-              Explore our three curated collections covering handcrafted bouquets, luxury gift
-              hampers, and traditional festive creations.
+              Choose a category to explore all handcrafted types and variants across bouquets,
+              luxury gift hampers, and traditional festive creations.
             </p>
           </Reveal>
 
@@ -351,7 +351,7 @@ export function HomePage() {
               return (
                 <Reveal key={col.id} delay={idx * 0.08}>
                   <Link
-                    to={`/collections/${col.slug}`}
+                    to={`/category/${col.slug}`}
                     className="group flex h-full flex-col border border-[#D6AD62]/35 bg-[#FFF9F0]/45 transition-all duration-500 hover:border-[#D6AD62] hover:shadow-[0_20px_48px_rgba(84,19,34,0.1)]"
                   >
                     <div className="relative aspect-[4/3] overflow-hidden bg-[#F4EBDD]">
@@ -362,7 +362,7 @@ export function HomePage() {
                         className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                       />
                       <span className="absolute top-3 right-3 border border-[#D6AD62]/70 bg-[#541322]/90 px-3 py-1 text-[10px] font-medium tracking-[0.16em] text-[#E8CC91] uppercase">
-                        {catCount} Categories
+                        {catCount} Types
                       </span>
                     </div>
                     <div className="flex flex-1 flex-col p-7">
@@ -373,7 +373,7 @@ export function HomePage() {
                         {col.description}
                       </p>
                       <span className="mt-auto inline-flex items-center gap-2 pt-6 text-[11px] font-medium tracking-[0.2em] text-[#761B2D] uppercase">
-                        Explore Collection
+                        Explore {col.name}
                         <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
                       </span>
                     </div>

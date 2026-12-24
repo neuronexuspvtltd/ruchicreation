@@ -148,7 +148,7 @@ export function CataloguePage() {
       </section>
 
       <div className="mx-auto max-w-7xl px-4 pt-10 sm:px-6 lg:px-8">
-        {/* Main Collection Tabs */}
+        {/* Main Category Tabs */}
         <div className="flex flex-wrap gap-2.5 pb-6 border-b border-[#D6AD62]/25">
           <button
             type="button"
@@ -160,7 +160,7 @@ export function CataloguePage() {
                 : 'border-[#D6AD62]/50 bg-white text-[#541322] hover:border-[#761B2D]'
             )}
           >
-            All Collections ({products.length})
+            All Categories ({products.length})
           </button>
           {activeCollections.map((col) => (
             <button
@@ -226,10 +226,10 @@ export function CataloguePage() {
           </div>
         </div>
 
-        {/* Category Filter Strip */}
+        {/* Type / Sub-category Filter Strip */}
         <div
           role="tablist"
-          aria-label="Filter by category"
+          aria-label="Filter by type"
           className="mt-5 flex gap-2 overflow-x-auto pb-2"
         >
           <button
@@ -244,7 +244,7 @@ export function CataloguePage() {
                 : 'border-[#D6AD62]/40 bg-white text-[#541322] hover:border-[#761B2D]'
             )}
           >
-            All Categories
+            All Types
           </button>
           {visibleCategories.map((cat) => (
             <button

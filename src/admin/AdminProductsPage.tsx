@@ -237,7 +237,9 @@ export function AdminProductsPage() {
           <p className="text-[11px] font-medium tracking-[0.22em] text-[#761B2D] uppercase">
             Catalogue Manager
           </p>
-          <h1 className="mt-1 font-display text-3xl font-medium text-[#541322]">Products</h1>
+          <h1 className="mt-1 font-display text-3xl font-medium text-[#541322]">
+            Products / Variants
+          </h1>
         </div>
         <button
           type="button"
@@ -245,7 +247,7 @@ export function AdminProductsPage() {
           className="inline-flex items-center justify-center gap-2 bg-[#761B2D] px-5 py-3 text-xs font-medium tracking-[0.16em] text-[#FFF9F0] uppercase hover:bg-[#541322]"
         >
           <Plus className="h-4 w-4" />
-          Add New Product
+          Add New Variant
         </button>
       </div>
 
@@ -279,7 +281,7 @@ export function AdminProductsPage() {
           onChange={(e) => setColFilter(e.target.value)}
           className="border border-[#D6AD62]/40 bg-white px-3 py-2 text-sm focus:border-[#761B2D] focus:outline-none"
         >
-          <option value="all">All Collections</option>
+          <option value="all">All Categories</option>
           {collections.map((c) => (
             <option key={c.id} value={c.id}>
               {c.name}
@@ -293,8 +295,8 @@ export function AdminProductsPage() {
         <table className="w-full min-w-[780px] border-collapse text-left text-sm">
           <thead>
             <tr className="border-b border-[#D6AD62]/25 bg-[#F4EBDD]/60 text-[11px] font-medium tracking-[0.14em] text-[#541322] uppercase">
-              <th className="px-4 py-3.5">Product</th>
-              <th className="px-4 py-3.5">Collection / Category</th>
+              <th className="px-4 py-3.5">Variant</th>
+              <th className="px-4 py-3.5">Category / Type</th>
               <th className="px-4 py-3.5">Pricing</th>
               <th className="px-4 py-3.5">Status</th>
               <th className="px-4 py-3.5 text-right">Actions</th>
@@ -395,7 +397,7 @@ export function AdminProductsPage() {
           >
             <div className="flex items-center justify-between border-b border-[#D6AD62]/30 px-6 py-4">
               <h2 className="font-display text-2xl font-medium text-[#541322]">
-                {editingId ? 'Edit Product' : 'Add New Product'}
+                {editingId ? 'Edit Variant' : 'Add New Variant'}
               </h2>
               <button
                 type="button"
@@ -436,7 +438,7 @@ export function AdminProductsPage() {
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
                   <label className="block text-[11px] font-medium tracking-[0.14em] text-[#541322] uppercase">
-                    Main Collection
+                    Main Category
                   </label>
                   <select
                     value={form.collectionId}
@@ -460,7 +462,7 @@ export function AdminProductsPage() {
                 </div>
                 <div>
                   <label className="block text-[11px] font-medium tracking-[0.14em] text-[#541322] uppercase">
-                    Category
+                    Type / Sub-category
                   </label>
                   <select
                     value={form.categoryId}

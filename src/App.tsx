@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react';
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes, useParams, useSearchParams } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
 import { AuthProvider } from '@/hooks/useAuth';
 import { CatalogueProvider } from '@/hooks/useCatalogue';
@@ -13,6 +13,9 @@ const CataloguePage = lazy(() =>
 );
 const CollectionPage = lazy(() =>
   import('@/pages/CollectionPage').then((m) => ({ default: m.CollectionPage }))
+);
+const SubCategoryProductsPage = lazy(() =>
+  import('@/pages/SubCategoryProductsPage').then((m) => ({ default: m.SubCategoryProductsPage }))
 );
 const CustomGiftsPage = lazy(() =>
   import('@/pages/CustomGiftsPage').then((m) => ({ default: m.CustomGiftsPage }))
@@ -55,6 +58,16 @@ function RouteLoader() {
   );
 }
 
+function LegacyCollectionRedirect() {
+  const { collectionSlug } = useParams<{ collectionSlug: string }>();
+  const [searchParams] = useSearchParams();
+  const sub = searchParams.get('category');
+  const target = sub
+    ? `/category/${collectionSlug}/${encodeURIComponent(sub)}`
+    : `/category/${collectionSlug}`;
+  return <Navigate to={target} replace />;
+}
+
 export function App() {
   return (
     <MotionConfig reducedMotion="user">
@@ -69,7 +82,16 @@ export function App() {
                   <Route path="/" element={<HomePage />} />
                   <Route path="/collection" element={<CataloguePage />} />
                   <Route path="/collection/:slug" element={<ProductDetailPage />} />
-                  <Route path="/collections/:collectionSlug" element={<CollectionPage />} />
+                  <Route path="/category/:categorySlug" element={<CollectionPage />} />
+                  <Route
+                    path="/category/:categorySlug/:subCategorySlug"
+                    element={<SubCategoryProductsPage />}
+                  />
+                  {/* Backward-compatible redirect for previously shared links */}
+                  <Route
+                    path="/collections/:collectionSlug"
+                    element={<LegacyCollectionRedirect />}
+                  />
                   <Route path="/custom-gifts" element={<CustomGiftsPage />} />
                   <Route path="/about" element={<AboutPage />} />
                   <Route path="/contact" element={<ContactPage />} />

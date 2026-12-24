@@ -21,9 +21,9 @@ export function AdminOverviewPage() {
   const unavailableProducts = products.filter((p) => !p.available).length;
 
   const stats = [
-    { label: 'Total Products', value: totalProducts, icon: Package, color: 'text-[#761B2D]' },
-    { label: 'Total Collections', value: totalCollections, icon: Layers, color: 'text-[#541322]' },
-    { label: 'Total Categories', value: totalCategories, icon: FolderTree, color: 'text-[#541322]' },
+    { label: 'Total Variants', value: totalProducts, icon: Package, color: 'text-[#761B2D]' },
+    { label: 'Main Categories', value: totalCollections, icon: Layers, color: 'text-[#541322]' },
+    { label: 'Types / Sub-categories', value: totalCategories, icon: FolderTree, color: 'text-[#541322]' },
     { label: 'Featured Products', value: featuredProducts, icon: Star, color: 'text-[#B58932]' },
     { label: 'Customizable Products', value: customizableProducts, icon: Sparkles, color: 'text-[#761B2D]' },
     { label: 'Unavailable Products', value: unavailableProducts, icon: Ban, color: 'text-[#6A5158]' },
@@ -88,13 +88,13 @@ export function AdminOverviewPage() {
       <div className="border border-[#D6AD62]/30 bg-white p-6 sm:p-8">
         <div className="flex items-center justify-between border-b border-[#F4EBDD] pb-4">
           <h2 className="font-display text-2xl font-medium text-[#541322]">
-            Catalogue by Main Collection
+            Catalogue by Main Category
           </h2>
           <Link
             to="/admin/categories"
             className="text-xs font-medium tracking-[0.14em] text-[#761B2D] uppercase hover:underline"
           >
-            Manage Collections & Categories
+            Manage Categories & Types
           </Link>
         </div>
 
@@ -104,7 +104,7 @@ export function AdminOverviewPage() {
               <div className="flex items-center justify-between text-sm">
                 <span className="font-medium text-[#352329]">{item.name}</span>
                 <span className="text-xs text-[#6A5158]">
-                  {item.categoryCount} categories · {item.productCount} products
+                  {item.categoryCount} types · {item.productCount} variants
                 </span>
               </div>
               <div className="mt-1.5 h-2.5 w-full bg-[#F4EBDD]">
