@@ -25,8 +25,8 @@ import {
 // Versioned local preview keys; v1 keys are gracefully migrated if found.
 const LS_COLLECTIONS = 'rc_demo_collections_v2';
 const LS_CATEGORIES = 'rc_demo_categories_v2';
-const LS_PRODUCTS = 'rc_demo_products_v2';
-const LS_PRODUCTS_LEGACY = 'rc_demo_products_v1';
+const LS_PRODUCTS = 'rc_demo_products_v3';
+const LS_PRODUCTS_LEGACY = 'rc_demo_products_v2';
 const LS_SETTINGS = 'rc_demo_settings_v1';
 const LS_CUSTOM_GIFT_SETTINGS = 'rc_demo_custom_gift_settings_v1';
 const LS_CUSTOM_ENQUIRIES = 'rc_demo_custom_enquiries_v1';
