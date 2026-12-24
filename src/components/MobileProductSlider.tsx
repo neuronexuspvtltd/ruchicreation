@@ -69,25 +69,55 @@ export function MobileProductSlider({
       aria-roledescription="carousel"
       aria-label="Featured creations slideshow"
     >
-      {/* Slide viewport */}
+      {/* Slide viewport — overlapping Silk Curtain Wipe */}
       <div className="relative overflow-hidden">
-        <AnimatePresence mode="wait" initial={false} custom={direction}>
-          <motion.div
-            key={products[index].id}
-            custom={direction}
-            initial={prefersReduced ? { opacity: 0 } : { opacity: 0, x: direction > 0 ? 48 : -48 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={prefersReduced ? { opacity: 0 } : { opacity: 0, x: direction > 0 ? -48 : 48 }}
-            transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <ProductCard
-              product={products[index]}
-              index={0}
-              onViewDetails={onViewDetails}
-              compactMobile
-            />
-          </motion.div>
-        </AnimatePresence>
+        <div className="grid">
+          <AnimatePresence mode="popLayout" initial={false} custom={direction}>
+            <motion.div
+              key={products[index].id}
+              custom={direction}
+              variants={{
+                enter: (dir: 1 | -1) =>
+                  prefersReduced
+                    ? { opacity: 0, zIndex: 2 }
+                    : {
+                        clipPath:
+                          dir > 0 ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)',
+                        scale: 1.04,
+                        opacity: 1,
+                        zIndex: 2,
+                      },
+                center: prefersReduced
+                  ? { opacity: 1, zIndex: 2 }
+                  : {
+                      clipPath: 'inset(0 0 0 0%)',
+                      scale: 1,
+                      opacity: 1,
+                      zIndex: 2,
+                    },
+                exit: prefersReduced
+                  ? { opacity: 0, zIndex: 1 }
+                  : {
+                      scale: 0.96,
+                      opacity: 0.35,
+                      zIndex: 1,
+                    },
+              }}
+              initial="enter"
+              animate="center"
+              exit="exit"
+              transition={{ duration: 0.65, ease: [0.65, 0, 0.35, 1] }}
+              className="col-start-1 row-start-1"
+            >
+              <ProductCard
+                product={products[index]}
+                index={0}
+                onViewDetails={onViewDetails}
+                compactMobile
+              />
+            </motion.div>
+          </AnimatePresence>
+        </div>
 
         {/* Left & Right Arrow Controls */}
         {count > 1 && (
