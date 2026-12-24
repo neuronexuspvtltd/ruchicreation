@@ -94,7 +94,7 @@ export function MobileTestimonialSlider({
             animate={{ opacity: 1, x: 0 }}
             exit={prefersReduced ? { opacity: 0 } : { opacity: 0, x: direction > 0 ? -44 : 44 }}
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            className="flex min-h-[250px] cursor-pointer flex-col border border-[#D6AD62]/30 bg-[#FFF9F0] p-7"
+            className="flex h-[310px] cursor-pointer flex-col border border-[#D6AD62]/30 bg-[#FFF9F0] p-7"
           >
             <Quote className="h-7 w-7 text-[#D6AD62]" strokeWidth={1.3} />
             <blockquote className="mt-5 flex-1 font-serif-editorial text-xl leading-relaxed italic text-[#352329]">
