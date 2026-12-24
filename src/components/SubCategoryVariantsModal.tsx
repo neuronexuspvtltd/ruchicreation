@@ -1,8 +1,8 @@
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { MessageCircle, Sparkles, X } from 'lucide-react';
 import { Category, Collection, Product } from '@/types';
-import { ProductCard } from '@/components/ProductCard';
+import { VariantShowcase } from '@/components/VariantShowcase';
 import { useCatalogue } from '@/hooks/useCatalogue';
 import { buildWhatsAppUrl } from '@/utils/whatsapp';
 import { optimizeImageUrl } from '@/utils/image';
@@ -11,22 +11,34 @@ interface SubCategoryVariantsModalProps {
   subCategory: Category | null;
   parentCategory: Collection | null;
   onClose: () => void;
-  onSelectVariant: (product: Product) => void;
 }
 
 /**
- * Boutique popup modal showing all variants / products inside a selected
- * sub-category (e.g. clicking "Special Bouquets" inside "Bouquets").
- * Uses native <dialog> for accessible ESC/backdrop dismissal and scroll locking.
+ * Boutique popup modal showing all variants inside a selected sub-category
+ * (e.g. clicking "Special Bouquets" inside "Bouquets") using the Amazon-style
+ * variant swatch switcher structure.
  */
 export function SubCategoryVariantsModal({
   subCategory,
   parentCategory,
   onClose,
-  onSelectVariant,
 }: SubCategoryVariantsModalProps) {
   const { products, settings, customGiftSettings } = useCatalogue();
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const [selectedVariant, setSelectedVariant] = useState<Product | null>(null);
+
+  const variants = useMemo(() => {
+    if (!subCategory) return [];
+    return products
+      .filter(
+        (p) => p.categoryId === subCategory.id || p.categoryId === subCategory.slug
+      )
+      .sort((a, b) => Number(b.featured) - Number(a.featured) || a.displayOrder - b.displayOrder);
+  }, [products, subCategory]);
+
+  useEffect(() => {
+    setSelectedVariant(variants[0] || null);
+  }, [subCategory?.id, variants]);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -45,18 +57,11 @@ export function SubCategoryVariantsModal({
     };
   }, [subCategory]);
 
-  const variants = useMemo(() => {
-    if (!subCategory) return [];
-    return products
-      .filter(
-        (p) => p.categoryId === subCategory.id || p.categoryId === subCategory.slug
-      )
-      .sort((a, b) => Number(b.featured) - Number(a.featured) || a.displayOrder - b.displayOrder);
-  }, [products, subCategory]);
-
   if (!subCategory) {
     return <dialog ref={dialogRef} className="hidden" aria-hidden="true" />;
   }
+
+  const activeVariant = selectedVariant || variants[0] || null;
 
   const enquiryUrl = buildWhatsAppUrl({
     whatsappNumber: settings.whatsappNumber,
@@ -75,49 +80,46 @@ export function SubCategoryVariantsModal({
       onClose={onClose}
       onClick={handleBackdropClick}
       aria-labelledby="subcat-modal-title"
-      className="m-auto max-h-[90vh] w-[94vw] max-w-5xl overflow-hidden border border-[#D6AD62]/50 bg-[#FFF9F0] p-0 text-[#352329] shadow-2xl"
+      className="m-auto max-h-[92vh] w-[95vw] max-w-5xl overflow-hidden border border-[#D6AD62]/50 bg-[#FFF9F0] p-0 text-[#352329] shadow-2xl"
     >
-      <div className="flex max-h-[90vh] flex-col">
+      <div className="flex max-h-[92vh] flex-col">
         {/* Sticky Modal Header */}
-        <div className="relative flex shrink-0 items-start justify-between gap-4 border-b border-[#D6AD62]/30 bg-white px-5 py-5 sm:px-8 sm:py-6">
-          <div className="min-w-0 pr-8">
+        <div className="relative flex shrink-0 items-center justify-between gap-4 border-b border-[#D6AD62]/30 bg-white px-5 py-4 sm:px-8">
+          <div className="min-w-0 pr-4">
             <div className="flex flex-wrap items-center gap-2">
               {parentCategory && (
                 <span className="text-[10px] font-medium tracking-[0.22em] text-[#761B2D] uppercase">
                   {parentCategory.name}
                 </span>
               )}
-              <span className="border border-[#D6AD62]/55 bg-[#FFF9F0] px-2.5 py-0.5 text-[10px] font-medium tracking-[0.12em] text-[#541322] uppercase">
+              <span className="text-[#D6AD62]">/</span>
+              <span
+                id="subcat-modal-title"
+                className="font-display text-lg font-medium text-[#541322] sm:text-xl"
+              >
+                {subCategory.name}
+              </span>
+              <span className="border border-[#D6AD62]/55 bg-[#FFF9F0] px-2 py-0.5 text-[10px] font-medium tracking-[0.12em] text-[#541322] uppercase">
                 {variants.length > 0
                   ? `${variants.length} ${variants.length === 1 ? 'Variant' : 'Variants'}`
                   : 'Custom Order'}
               </span>
             </div>
-
-            <h2
-              id="subcat-modal-title"
-              className="mt-1.5 font-display text-2xl leading-tight font-medium text-[#541322] sm:text-3xl"
-            >
-              {subCategory.name}
-            </h2>
-            <p className="mt-1 max-w-2xl text-xs leading-relaxed text-[#6A5158] sm:text-sm">
-              {subCategory.description}
-            </p>
           </div>
 
           <button
             type="button"
             onClick={onClose}
             aria-label={`Close ${subCategory.name} popup`}
-            className="inline-flex h-10 w-10 shrink-0 items-center justify-center border border-[#D6AD62]/45 bg-[#FFF9F0] text-[#541322] transition-colors hover:bg-[#761B2D] hover:text-[#FFF9F0]"
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center border border-[#D6AD62]/45 bg-[#FFF9F0] text-[#541322] transition-colors hover:bg-[#761B2D] hover:text-[#FFF9F0]"
           >
-            <X className="h-5 w-5" />
+            <X className="h-4 w-4" />
           </button>
         </div>
 
-        {/* Scrollable Variants Content */}
+        {/* Scrollable Body */}
         <div className="flex-1 overflow-y-auto px-5 py-6 sm:px-8 sm:py-8">
-          {variants.length === 0 ? (
+          {!activeVariant ? (
             <div className="grid grid-cols-1 items-center gap-6 border border-[#D6AD62]/30 bg-white p-5 sm:grid-cols-12 sm:p-8">
               <div className="sm:col-span-5">
                 <div className="aspect-[4/3] overflow-hidden bg-[#F4EBDD]">
@@ -161,36 +163,15 @@ export function SubCategoryVariantsModal({
               </div>
             </div>
           ) : (
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {variants.map((variant, idx) => (
-                <ProductCard
-                  key={variant.id}
-                  product={variant}
-                  index={idx}
-                  onViewDetails={(product) => {
-                    onClose();
-                    onSelectVariant(product);
-                  }}
-                />
-              ))}
-            </div>
+            <VariantShowcase
+              variants={variants}
+              activeVariant={activeVariant}
+              onSelectVariant={setSelectedVariant}
+              onNavigate={onClose}
+              showDedicatedLink
+              inModal
+            />
           )}
-        </div>
-
-        {/* Subtle Modal Footer Bar */}
-        <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-[#D6AD62]/25 bg-white px-5 py-3.5 sm:px-8">
-          <p className="text-xs text-[#6A5158]">
-            Need a custom theme or budget for <strong>{subCategory.name}</strong>?
-          </p>
-          <a
-            href={enquiryUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-xs font-medium tracking-[0.14em] text-[#761B2D] uppercase hover:text-[#541322]"
-          >
-            <MessageCircle className="h-3.5 w-3.5" />
-            Chat on WhatsApp →
-          </a>
         </div>
       </div>
     </dialog>

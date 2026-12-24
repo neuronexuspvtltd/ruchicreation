@@ -3,9 +3,8 @@ import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, MessageCircle, Search, Sparkles, X } from 'lucide-react';
 import { Reveal } from '@/components/Reveal';
 import { SubCategoryVariantsModal } from '@/components/SubCategoryVariantsModal';
-import { ProductModal } from '@/components/ProductModal';
 import { useCatalogue } from '@/hooks/useCatalogue';
-import { Category, Product } from '@/types';
+import { Category } from '@/types';
 import { buildWhatsAppUrl } from '@/utils/whatsapp';
 import { optimizeImageUrl } from '@/utils/image';
 
@@ -25,7 +24,6 @@ export function CollectionPage() {
   const { collections, categories, products, settings, customGiftSettings } = useCatalogue();
   const [searchQuery, setSearchQuery] = useState('');
   const [activeSubCategory, setActiveSubCategory] = useState<Category | null>(null);
-  const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
 
   const currentCategory = useMemo(
     () =>
@@ -233,19 +231,11 @@ export function CollectionPage() {
         )}
       </div>
 
-      {/* Sub-category Variants Popup Modal */}
+      {/* Sub-category Variants Popup Modal (Amazon-style switcher) */}
       <SubCategoryVariantsModal
         subCategory={activeSubCategory}
         parentCategory={currentCategory}
         onClose={() => setActiveSubCategory(null)}
-        onSelectVariant={setSelectedProduct}
-      />
-
-      {/* Individual Variant Detail Modal */}
-      <ProductModal
-        product={selectedProduct}
-        onClose={() => setSelectedProduct(null)}
-        onSelectProduct={setSelectedProduct}
       />
     </div>
   );
