@@ -116,16 +116,16 @@ export function SubCategoryProductsPage() {
   if (!currentSubCategory) {
     return (
       <div className="mx-auto max-w-3xl px-4 py-28 text-center">
-        <h1 className="font-display text-4xl text-[#541322]">Type Not Found</h1>
+        <h1 className="font-display text-4xl text-[#541322]">Variety Not Found</h1>
         <p className="mt-3 text-sm text-[#6A5158]">
-          Please browse our categories to explore available gift types.
+          Please browse our collections to explore available gift varieties.
         </p>
         <Link
           to={resolvedParent ? `/category/${resolvedParent.slug}` : '/collection'}
           className="mt-8 inline-flex items-center gap-2 bg-[#761B2D] px-7 py-3.5 text-xs font-medium tracking-[0.16em] text-[#FFF9F0] uppercase"
         >
           <ArrowLeft className="h-4 w-4" />
-          Back to {resolvedParent ? resolvedParent.name : 'Categories'}
+          Back to {resolvedParent ? resolvedParent.name : 'Collections'}
         </Link>
       </div>
     );
@@ -343,7 +343,7 @@ export function SubCategoryProductsPage() {
                 to={`/category/${resolvedParent.slug}`}
                 className="text-xs font-medium tracking-[0.16em] text-[#761B2D] uppercase hover:underline"
               >
-                View All Types →
+                View All Varieties →
               </Link>
             </div>
 

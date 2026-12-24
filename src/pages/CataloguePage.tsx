@@ -160,7 +160,7 @@ export function CataloguePage() {
                 : 'border-[#D6AD62]/50 bg-white text-[#541322] hover:border-[#761B2D]'
             )}
           >
-            All Categories ({products.length})
+            All Collections ({products.length})
           </button>
           {activeCollections.map((col) => (
             <button
@@ -226,10 +226,10 @@ export function CataloguePage() {
           </div>
         </div>
 
-        {/* Type / Sub-category Filter Strip */}
+        {/* Variety Filter Strip */}
         <div
           role="tablist"
-          aria-label="Filter by type"
+          aria-label="Filter by variety"
           className="mt-5 flex gap-2 overflow-x-auto pb-2"
         >
           <button
@@ -244,7 +244,7 @@ export function CataloguePage() {
                 : 'border-[#D6AD62]/40 bg-white text-[#541322] hover:border-[#761B2D]'
             )}
           >
-            All Types
+            All Varieties
           </button>
           {visibleCategories.map((cat) => (
             <button

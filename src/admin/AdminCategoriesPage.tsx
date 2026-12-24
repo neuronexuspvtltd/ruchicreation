@@ -132,7 +132,7 @@ export function AdminCategoriesPage() {
             Catalogue Structure
           </p>
           <h1 className="mt-1 font-display text-3xl font-medium text-[#541322]">
-            Categories & Types
+            Collections & Varieties
           </h1>
         </div>
         <div className="flex border border-[#D6AD62]/45 bg-white">
@@ -144,7 +144,7 @@ export function AdminCategoriesPage() {
               activeTab === 'categories' ? 'bg-[#761B2D] text-[#FFF9F0]' : 'text-[#541322]'
             )}
           >
-            Types ({categories.length})
+            Varieties ({categories.length})
           </button>
           <button
             type="button"
@@ -154,7 +154,7 @@ export function AdminCategoriesPage() {
               activeTab === 'collections' ? 'bg-[#761B2D] text-[#FFF9F0]' : 'text-[#541322]'
             )}
           >
-            Main Categories ({collections.length})
+            Collections ({collections.length})
           </button>
         </div>
       </div>
@@ -166,11 +166,11 @@ export function AdminCategoriesPage() {
             className="space-y-4 border border-[#D6AD62]/30 bg-white p-6 lg:col-span-4"
           >
             <h2 className="font-display text-xl font-medium text-[#541322]">
-              {editingCol ? 'Edit Main Category' : 'Add Main Category'}
+              {editingCol ? 'Edit Collection' : 'Add Collection'}
             </h2>
             <div>
               <label className="block text-[11px] font-medium tracking-[0.14em] text-[#541322] uppercase">
-                Main Category Name
+                Collection Name
               </label>
               <input
                 type="text"
@@ -293,7 +293,7 @@ export function AdminCategoriesPage() {
                   <button
                     type="button"
                     onClick={async () => {
-                      if (!window.confirm(`Delete main category "${c.name}"?`)) return;
+                      if (!window.confirm(`Delete collection "${c.name}"?`)) return;
                       await removeCollection(c.id);
                       await refresh();
                     }}
@@ -313,11 +313,11 @@ export function AdminCategoriesPage() {
             className="space-y-4 border border-[#D6AD62]/30 bg-white p-6 lg:col-span-4"
           >
             <h2 className="font-display text-xl font-medium text-[#541322]">
-              {editingCat ? 'Edit Type / Sub-category' : 'Add Type / Sub-category'}
+              {editingCat ? 'Edit Variety' : 'Add Variety'}
             </h2>
             <div>
               <label className="block text-[11px] font-medium tracking-[0.14em] text-[#541322] uppercase">
-                Parent Category
+                Parent Collection
               </label>
               <select
                 value={catCollectionId}
@@ -333,7 +333,7 @@ export function AdminCategoriesPage() {
             </div>
             <div>
               <label className="block text-[11px] font-medium tracking-[0.14em] text-[#541322] uppercase">
-                Type Name (e.g. Chocolate Bouquets)
+                Variety Name (e.g. Chocolate Bouquets)
               </label>
               <input
                 type="text"
@@ -493,7 +493,7 @@ export function AdminCategoriesPage() {
                     <button
                       type="button"
                       onClick={async () => {
-                        if (!window.confirm(`Remove type "${c.name}"?`)) return;
+                        if (!window.confirm(`Remove variety "${c.name}"?`)) return;
                         await removeCategory(c.id);
                         await refresh();
                       }}

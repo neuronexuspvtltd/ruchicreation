@@ -19,7 +19,7 @@ import { cn } from '@/utils/cn';
 const ADMIN_NAV = [
   { label: 'Overview', to: '/admin', icon: LayoutDashboard, end: true },
   { label: 'Products / Variants', to: '/admin/products', icon: Package },
-  { label: 'Categories & Types', to: '/admin/categories', icon: FolderTree },
+  { label: 'Collections & Varieties', to: '/admin/categories', icon: FolderTree },
   { label: 'Custom Gifts', to: '/admin/custom-gifts', icon: Sparkles },
   { label: 'Settings', to: '/admin/settings', icon: Settings },
 ];

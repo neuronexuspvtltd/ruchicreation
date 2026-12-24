@@ -135,7 +135,7 @@ export function Navbar() {
                   isCollectionRoute ? 'text-[#761B2D]' : 'text-[#352329]/80 hover:text-[#761B2D]'
                 )}
               >
-                <span>Categories</span>
+                <span>Collections</span>
                 <ChevronDown
                   className={cn(
                     'h-3.5 w-3.5 transition-transform duration-200',
@@ -163,7 +163,7 @@ export function Navbar() {
                       to="/collection"
                       className="block border-b border-[#D6AD62]/20 px-4 py-3 text-xs font-semibold tracking-[0.16em] text-[#761B2D] uppercase transition-colors hover:bg-[#F4EBDD]"
                     >
-                      All Categories & Gifts
+                      All Collections & Gifts
                     </Link>
                     <div className="py-1">
                       {activeCollections.map((col) => (
@@ -181,7 +181,7 @@ export function Navbar() {
                             <p className="truncate font-display text-sm font-medium text-[#541322] group-hover:text-[#761B2D]">
                               {col.name}
                             </p>
-                            <p className="truncate text-[11px] text-[#6A5158]">Browse types</p>
+                            <p className="truncate text-[11px] text-[#6A5158]">Browse varieties</p>
                           </div>
                         </Link>
                       ))}
@@ -344,7 +344,7 @@ export function Navbar() {
                   to="/collection"
                   className="border-b border-[#F4EBDD] py-3.5 font-display text-xl text-[#761B2D]"
                 >
-                  All Categories
+                  All Collections
                 </NavLink>
                 <div className="border-b border-[#F4EBDD] py-2 pl-4 space-y-1.5">
                   {activeCollections.map((col) => (

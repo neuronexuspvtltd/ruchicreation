@@ -101,10 +101,10 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Main Categories Column */}
+          {/* Main Collections Column */}
           <div className="lg:col-span-3">
             <h3 className="text-xs font-medium tracking-[0.22em] text-[#E8CC91] uppercase">
-              Categories
+              Collections
             </h3>
             <ul className="mt-5 space-y-3 text-sm text-[#FFF9F0]/75">
               {activeCollections.map((col) => (

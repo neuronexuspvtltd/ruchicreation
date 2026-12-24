@@ -52,9 +52,9 @@ export function CollectionPage() {
   if (!currentCategory) {
     return (
       <div className="mx-auto max-w-3xl px-4 py-28 text-center">
-        <h1 className="font-display text-4xl text-[#541322]">Category Not Found</h1>
+        <h1 className="font-display text-4xl text-[#541322]">Collection Not Found</h1>
         <p className="mt-3 text-sm text-[#6A5158]">
-          Please explore all of our curated gifting categories.
+          Please explore all of our curated gifting collections.
         </p>
         <Link
           to="/collection"
@@ -73,7 +73,7 @@ export function CollectionPage() {
 
   const enquiryUrl = buildWhatsAppUrl({
     whatsappNumber: settings.whatsappNumber,
-    customMessage: `Hello Ruchi Creation! I am exploring your "${currentCategory.name}" category. Please share available types, designs, and customization options.`,
+    customMessage: `Hello Ruchi Creation! I am exploring your "${currentCategory.name}" collection. Please share available varieties, designs, and customization options.`,
   });
 
   return (
@@ -135,10 +135,10 @@ export function CollectionPage() {
         <div className="flex flex-col gap-5 border-b border-[#D6AD62]/25 pb-6 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="text-[11px] font-medium tracking-[0.22em] text-[#761B2D] uppercase">
-              Choose a Type
+              Choose a Variety
             </p>
             <h2 className="mt-1.5 font-display text-3xl font-medium text-[#541322] sm:text-4xl">
-              {totalTypes} Types of {currentCategory.name}
+              {totalTypes} Varieties of {currentCategory.name}
             </h2>
             <p className="mt-1.5 text-sm text-[#6A5158]">
               Tap any card below to view all available variants in a quick popup.
@@ -152,7 +152,7 @@ export function CollectionPage() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={`Search ${currentCategory.name.toLowerCase()}...`}
-              aria-label={`Search types in ${currentCategory.name}`}
+              aria-label={`Search varieties in ${currentCategory.name}`}
               className="w-full border border-[#D6AD62]/45 bg-white py-2.5 pr-9 pl-10 text-sm text-[#352329] placeholder:text-[#6A5158]/65 focus:border-[#761B2D] focus:outline-none"
             />
             {searchQuery && (
@@ -171,7 +171,7 @@ export function CollectionPage() {
         {/* Sub-category / Type Visual Cards Grid — opens popup modal */}
         {subCategories.length === 0 ? (
           <div className="my-14 border border-[#D6AD62]/35 bg-white px-6 py-16 text-center">
-            <h3 className="font-display text-2xl text-[#541322]">No matching types found</h3>
+            <h3 className="font-display text-2xl text-[#541322]">No matching varieties found</h3>
             <p className="mt-2 text-sm text-[#6A5158]">
               Try a different search term or clear your filter.
             </p>
@@ -180,7 +180,7 @@ export function CollectionPage() {
               onClick={() => setSearchQuery('')}
               className="mt-6 bg-[#761B2D] px-6 py-2.5 text-xs font-medium tracking-[0.16em] text-[#FFF9F0] uppercase hover:bg-[#541322]"
             >
-              Show All Types
+              Show All Varieties
             </button>
           </div>
         ) : (

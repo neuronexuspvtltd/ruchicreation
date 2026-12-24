@@ -281,7 +281,7 @@ export function AdminProductsPage() {
           onChange={(e) => setColFilter(e.target.value)}
           className="border border-[#D6AD62]/40 bg-white px-3 py-2 text-sm focus:border-[#761B2D] focus:outline-none"
         >
-          <option value="all">All Categories</option>
+          <option value="all">All Collections</option>
           {collections.map((c) => (
             <option key={c.id} value={c.id}>
               {c.name}
@@ -296,7 +296,7 @@ export function AdminProductsPage() {
           <thead>
             <tr className="border-b border-[#D6AD62]/25 bg-[#F4EBDD]/60 text-[11px] font-medium tracking-[0.14em] text-[#541322] uppercase">
               <th className="px-4 py-3.5">Variant</th>
-              <th className="px-4 py-3.5">Category / Type</th>
+              <th className="px-4 py-3.5">Collection / Variety</th>
               <th className="px-4 py-3.5">Pricing</th>
               <th className="px-4 py-3.5">Status</th>
               <th className="px-4 py-3.5 text-right">Actions</th>
@@ -438,7 +438,7 @@ export function AdminProductsPage() {
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
                   <label className="block text-[11px] font-medium tracking-[0.14em] text-[#541322] uppercase">
-                    Main Category
+                    Collection
                   </label>
                   <select
                     value={form.collectionId}
@@ -462,7 +462,7 @@ export function AdminProductsPage() {
                 </div>
                 <div>
                   <label className="block text-[11px] font-medium tracking-[0.14em] text-[#541322] uppercase">
-                    Type / Sub-category
+                    Variety
                   </label>
                   <select
                     value={form.categoryId}
