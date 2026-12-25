@@ -66,14 +66,16 @@ export function ProductModal({ product, onClose, onSelectProduct }: ProductModal
       className="m-auto max-h-[92vh] w-[94vw] max-w-5xl overflow-hidden border border-[#D6AD62]/40 bg-[#FFF9F0] p-0 text-[#352329] shadow-2xl"
     >
       <div className="relative max-h-[92vh] overflow-y-auto p-5 sm:p-8 lg:p-10">
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label="Close product details"
-          className="absolute top-4 right-4 z-20 inline-flex h-10 w-10 items-center justify-center border border-[#D6AD62]/40 bg-[#FFF9F0]/95 text-[#541322] backdrop-blur-xs transition-colors hover:bg-[#761B2D] hover:text-[#FFF9F0]"
-        >
-          <X className="h-5 w-5" />
-        </button>
+        <div className="sticky top-0 z-20 -mx-5 -mt-5 mb-3 flex justify-end border-b border-[#D6AD62]/20 bg-[#FFF9F0]/95 px-4 py-2.5 backdrop-blur-xs sm:static sm:m-0 sm:border-0 sm:bg-transparent sm:p-0 sm:backdrop-blur-none">
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close product details"
+            className="inline-flex h-9 w-9 items-center justify-center border border-[#D6AD62]/45 bg-white text-[#541322] transition-colors hover:bg-[#761B2D] hover:text-[#FFF9F0] sm:absolute sm:top-4 sm:right-4 sm:h-10 sm:w-10 sm:bg-[#FFF9F0]/95 sm:backdrop-blur-xs"
+          >
+            <X className="h-5 w-5" />
+          </button>
+        </div>
 
         <VariantShowcase
           variants={siblingVariants}
