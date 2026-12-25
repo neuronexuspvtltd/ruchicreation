@@ -26,27 +26,24 @@ export function MobileGalleryFanDeck({
 }: MobileGalleryFanDeckProps) {
   const prefersReduced = useReducedMotion();
   const [activeIndex, setActiveIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
 
   const count = items.length;
 
   useEffect(() => {
-    if (count <= 1 || paused || prefersReduced) return;
+    if (count <= 1 || prefersReduced) return;
     const timer = window.setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % count);
     }, intervalMs);
     return () => window.clearInterval(timer);
-  }, [count, paused, prefersReduced, intervalMs]);
+  }, [count, activeIndex, prefersReduced, intervalMs]);
 
   if (count === 0) return null;
 
   const goPrev = () => {
-    setPaused(true);
     setActiveIndex((prev) => (prev - 1 + count) % count);
   };
 
   const goNext = () => {
-    setPaused(true);
     setActiveIndex((prev) => (prev + 1) % count);
   };
 
@@ -61,7 +58,6 @@ export function MobileGalleryFanDeck({
   return (
     <div
       className="mt-10 sm:hidden"
-      onTouchStart={() => setPaused(true)}
       aria-roledescription="carousel"
       aria-label="Gallery keepsake fan deck"
     >
@@ -90,7 +86,6 @@ export function MobileGalleryFanDeck({
                 if (isCenter) {
                   onOpenLightbox(idx);
                 } else {
-                  setPaused(true);
                   setActiveIndex(idx);
                 }
               }}

@@ -23,18 +23,17 @@ export function MobileProductSlider({
   const prefersReduced = useReducedMotion();
   const [index, setIndex] = useState(0);
   const [direction, setDirection] = useState<1 | -1>(1);
-  const [paused, setPaused] = useState(false);
 
   const count = products.length;
 
   useEffect(() => {
-    if (count <= 1 || paused || prefersReduced) return;
+    if (count <= 1 || prefersReduced) return;
     const timer = window.setInterval(() => {
       setDirection(1);
       setIndex((prev) => (prev + 1) % count);
     }, intervalMs);
     return () => window.clearInterval(timer);
-  }, [count, paused, prefersReduced, intervalMs]);
+  }, [count, index, prefersReduced, intervalMs]);
 
   useEffect(() => {
     if (index >= count) setIndex(0);
@@ -43,19 +42,16 @@ export function MobileProductSlider({
   if (count === 0) return null;
 
   const goPrev = () => {
-    setPaused(true);
     setDirection(-1);
     setIndex((prev) => (prev - 1 + count) % count);
   };
 
   const goNext = () => {
-    setPaused(true);
     setDirection(1);
     setIndex((prev) => (prev + 1) % count);
   };
 
   const goTo = (nextIdx: number) => {
-    setPaused(true);
     setDirection(nextIdx >= index ? 1 : -1);
     setIndex(nextIdx);
   };
@@ -63,9 +59,6 @@ export function MobileProductSlider({
   return (
     <div
       className="relative mt-10 sm:hidden"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onTouchStart={() => setPaused(true)}
       aria-roledescription="carousel"
       aria-label="Featured creations slideshow"
     >
