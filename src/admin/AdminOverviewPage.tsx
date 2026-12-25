@@ -1,51 +1,17 @@
-import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   Ban,
-  CheckCircle2,
-  Database,
   FolderTree,
   Layers,
   Package,
   Sparkles,
   Star,
 } from 'lucide-react';
-import { isFirebaseConfigured } from '@/firebase/config';
 import { useCatalogue } from '@/hooks/useCatalogue';
-import { seedDefaultCatalogueToFirestore } from '@/services/catalogueService';
 
 export function AdminOverviewPage() {
-  const { collections, categories, products, refresh } = useCatalogue();
-  const [seeding, setSeeding] = useState(false);
-  const [seedMessage, setSeedMessage] = useState<{ type: 'ok' | 'err'; text: string } | null>(null);
-
-  const handleSeedFirestore = async () => {
-    if (
-      !window.confirm(
-        'Push all default Collections (3), Varieties (33), demo Variants (26), and Settings to Firestore? Existing items with the same IDs will be merged safely without duplicates.'
-      )
-    ) {
-      return;
-    }
-    setSeeding(true);
-    setSeedMessage(null);
-    try {
-      const summary = await seedDefaultCatalogueToFirestore();
-      await refresh();
-      setSeedMessage({
-        type: 'ok',
-        text: `Synced to Firestore: ${summary.collections} collections, ${summary.varieties} varieties, ${summary.variants} variants, and ${summary.settings} settings docs.`,
-      });
-    } catch (err) {
-      setSeedMessage({
-        type: 'err',
-        text: err instanceof Error ? err.message : 'Failed to push data to Firestore.',
-      });
-    } finally {
-      setSeeding(false);
-    }
-  };
+  const { collections, categories, products } = useCatalogue();
 
   const totalProducts = products.length;
   const totalCollections = collections.length;
@@ -83,17 +49,6 @@ export function AdminOverviewPage() {
           </h1>
         </div>
         <div className="flex flex-wrap gap-2">
-          {isFirebaseConfigured && (
-            <button
-              type="button"
-              onClick={handleSeedFirestore}
-              disabled={seeding}
-              className="inline-flex items-center justify-center gap-2 border border-[#761B2D] bg-white px-4 py-2.5 text-xs font-medium tracking-[0.14em] text-[#761B2D] uppercase hover:bg-[#F4EBDD] disabled:opacity-60"
-            >
-              <Database className="h-3.5 w-3.5" />
-              {seeding ? 'Syncing...' : 'Seed Default Data'}
-            </button>
-          )}
           <Link
             to="/admin/custom-gifts"
             className="inline-flex items-center justify-center gap-2 border border-[#D6AD62] bg-white px-4 py-2.5 text-xs font-medium tracking-[0.14em] text-[#541322] uppercase hover:bg-[#F4EBDD]"
@@ -112,19 +67,6 @@ export function AdminOverviewPage() {
       </div>
 
       {/* 6 KPI Cards */}
-      {seedMessage && (
-        <div
-          className={`flex items-start gap-2.5 border px-4 py-3 text-xs ${
-            seedMessage.type === 'ok'
-              ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
-              : 'border-red-200 bg-red-50 text-red-800'
-          }`}
-        >
-          {seedMessage.type === 'ok' && <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />}
-          <span>{seedMessage.text}</span>
-        </div>
-      )}
-
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
         {stats.map((s) => {
           const Icon = s.icon;
