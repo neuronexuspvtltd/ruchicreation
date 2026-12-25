@@ -127,9 +127,9 @@ export function MobileGalleryFanDeck({
         })}
       </div>
 
-      {/* Caption + Controls */}
-      <div className="mt-4 flex flex-col items-center gap-3 text-center">
-        <p className="min-h-[24px] font-serif-editorial text-lg text-[#541322]">
+      {/* Caption + Controls — placed cleanly below rotated fan corners with higher z-index */}
+      <div className="relative z-20 mt-12 flex flex-col items-center gap-3 text-center">
+        <p className="min-h-[26px] font-serif-editorial text-lg font-medium text-[#541322]">
           {items[activeIndex].caption}
         </p>
 
